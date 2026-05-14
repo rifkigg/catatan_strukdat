@@ -1,0 +1,2044 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Sorting &#8212; My sample book</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'Sorting';</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo.png" class="logo__image only-light" alt="My sample book - Home"/>
+    <img src="_static/logo.png" class="logo__image only-dark pst-js-only" alt="My sample book - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="intro.html">
+                    Welcome to your Jupyter Book
+                </a>
+            </li>
+        </ul>
+        <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="catatanStack.html">Stack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="infix%2Cprefix%2Cpostfix.html">Aturan Precedence (Prioritas Operator)</a></li>
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="catatanQueue.html">2. Queue (Antrian)</a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="catatanDeque.html">3. Double Queue (Deque)</a></li>
+
+
+<li class="toctree-l1"><a class="reference internal" href="catatanSearch.html">Linear Search</a></li>
+
+
+<li class="toctree-l1"><a class="reference internal" href="catatanLinkList.html">Link List</a></li>
+<li class="toctree-l1"><a class="reference internal" href="catatanTree.html">Tree</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book/issues/new?title=Issue%20on%20page%20%2FSorting.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/Sorting.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Sorting</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Sorting</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#bubble-sort">Bubble Sort</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#konsep-bubble-sort">Konsep bubble sort.</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cara-kerja-utama">Cara Kerja Utama</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analogi-sederhana">Analogi Sederhana</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#karakteristik-bubble-sort">Karakteristik Bubble Sort</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kelebihan-kekurangan">Kelebihan &amp; Kekurangan</a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#selection-sort">Selection Sort</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#apa-yang-dicari-setiap-iterasi">Apa yang dicari setiap iterasi?</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#jika-urutan-menaik-ascending">1. Jika Urutan Menaik (<em>Ascending</em>)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#jika-urutan-menurun-descending">2. Jika Urutan Menurun (<em>Descending</em>)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ilustrasi-cara-mencari">Ilustrasi Cara Mencari</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mengapa-disebut-selection">Mengapa Disebut “Selection”?</a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#perbedaan-dengan-bubble-sort">Perbedaan dengan bubble sort.</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#perbedaan-utama-mekanisme-kerja">Perbedaan Utama: Mekanisme Kerja</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cara-kerja-secara-visual">1. Cara Kerja Secara Visual</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1"><strong>Bubble Sort</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2"><strong>Selection Sort</strong></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#efisiensi-di-dunia-nyata">2. Efisiensi di Dunia Nyata</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ringkasan-analogi">Ringkasan Analogi</a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#insert-sort">Insert Sort</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#analogi-kartu">Analogi kartu.</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#membagi-tangan-menjadi-dua-bagian">1. Membagi Tangan Menjadi Dua Bagian</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mengambil-kartu-baru-key">2. Mengambil Kartu Baru (“Key”)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#membandingkan-dan-mencari-celah">3. Membandingkan dan Mencari Celah</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#menyelipkan-kartu">4. Menyelipkan Kartu</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#contoh-simulasi">Contoh Simulasi:</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mengapa-analogi-ini-cocok">Mengapa Analogi Ini Cocok?</a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#proses-pergeseran-elemen">Proses pergeseran elemen</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tahapan-proses-pergeseran">Tahapan Proses Pergeseran</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ilustrasi-visual-pergeseran">Ilustrasi Visual Pergeseran</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#perbedaan-swap-vs-shift">Perbedaan “Swap” vs “Shift”</a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#perbedaan-dengan-selection-sort">Perbedaan dengan selection sort</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#perbedaan-utama-strategi-vs-eksekusi">Perbedaan Utama: Strategi vs. Eksekusi</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">1. Cara Kerja Secara Visual</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#insertion-sort-analogi-selip"><strong>Insertion Sort (Analogi Selip)</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#selection-sort-analogi-pencarian"><strong>Selection Sort (Analogi Pencarian)</strong></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kapan-harus-menggunakan-yang-mana">2. Kapan Harus Menggunakan yang Mana?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ringkasan-cepat">Ringkasan Cepat</a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#kapan-digunakan">Kapan digunakan?</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-berukuran-kecil">1. Data Berukuran Kecil</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-yang-hampir-urut-nearly-sorted">2. Data yang “Hampir Urut” (<em>Nearly Sorted</em>)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#arus-data-masuk-secara-bertahap-online-sorting">3. Arus Data Masuk Secara Bertahap (<em>Online Sorting</em>)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sebagai-bagian-dari-algoritma-hybrid">4. Sebagai Bagian dari Algoritma “Hybrid”</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#memori-sangat-terbatas">5. Memori Sangat Terbatas</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#membutuhkan-stabilitas-stable-sort">6. Membutuhkan Stabilitas (<em>Stable Sort</em>)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kesimpulan-singkat">Kesimpulan Singkat:</a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-sort">Quick Sort</a></li>
+</ul>
+
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="sorting">
+<h1>Sorting<a class="headerlink" href="#sorting" title="Link to this heading">#</a></h1>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="bubble-sort">
+<h1>Bubble Sort<a class="headerlink" href="#bubble-sort" title="Link to this heading">#</a></h1>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="konsep-bubble-sort">
+<h1>Konsep bubble sort.<a class="headerlink" href="#konsep-bubble-sort" title="Link to this heading">#</a></h1>
+<p>Konsep <strong>Bubble Sort</strong> adalah algoritma pengurutan paling sederhana yang bekerja dengan cara <strong>membandingkan dua elemen yang berdekatan</strong> secara berulang dan menukarnya jika urutannya salah.</p>
+<p>Nama “Bubble” (gelembung) diambil dari fenomena di mana elemen dengan nilai besar akan secara bertahap “menguap” atau bergeser ke posisi akhir array, layaknya gelembung udara yang naik ke permukaan air.</p>
+<hr class="docutils" />
+<section id="cara-kerja-utama">
+<h2>Cara Kerja Utama<a class="headerlink" href="#cara-kerja-utama" title="Link to this heading">#</a></h2>
+<p>Algoritma ini menggunakan sistem <strong>iterasi</strong> (putaran) dan <strong>perbandingan tetangga</strong>. Berikut adalah langkah-langkah logikanya:</p>
+<ol class="arabic simple">
+<li><p><strong>Bandingkan Tetangga:</strong> Mulai dari elemen pertama, bandingkan dengan elemen kedua.</p></li>
+<li><p><strong>Tukar (Swap):</strong> Jika mengurutkan secara <em>ascending</em> (kecil ke besar) dan elemen pertama lebih besar dari yang kedua, maka keduanya bertukar tempat.</p></li>
+<li><p><strong>Geser:</strong> Pindah ke pasangan elemen berikutnya (elemen ke-2 dan ke-3), lalu ulangi perbandingan.</p></li>
+<li><p><strong>Ulangi:</strong> Teruskan proses ini sampai mencapai ujung array. Pada akhir putaran pertama, elemen terbesar pasti sudah berada di posisi paling belakang.</p></li>
+<li><p><strong>Putaran Berikutnya:</strong> Ulangi seluruh proses untuk sisa elemen yang belum urut sampai tidak ada lagi pertukaran yang bisa dilakukan.</p></li>
+</ol>
+<hr class="docutils" />
+</section>
+<section id="analogi-sederhana">
+<h2>Analogi Sederhana<a class="headerlink" href="#analogi-sederhana" title="Link to this heading">#</a></h2>
+<p>Bayangkan ada barisan siswa dengan tinggi badan berbeda yang ingin diurutkan dari yang terpendek ke tertinggi:</p>
+<ul class="simple">
+<li><p>Petugas akan melihat dua siswa pertama di depan. Jika yang kiri lebih tinggi dari yang kanan, mereka diminta bertukar posisi.</p></li>
+<li><p>Petugas bergeser ke siswa kedua dan ketiga, melakukan hal yang sama.</p></li>
+<li><p>Siswa yang paling tinggi akan terus “terdorong” ke belakang setiap kali dibandingkan, sampai akhirnya dia berdiri di posisi paling ujung belakang.</p></li>
+<li><p>Proses ini diulangi untuk sisa barisan di depannya.</p></li>
+</ul>
+<hr class="docutils" />
+</section>
+<section id="karakteristik-bubble-sort">
+<h2>Karakteristik Bubble Sort<a class="headerlink" href="#karakteristik-bubble-sort" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Fitur</p></th>
+<th class="head text-left"><p>Penjelasan</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>Kompleksitas</strong></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(O(n^2)\)</span> – Cukup lambat untuk jumlah data yang besar.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Metode</strong></p></td>
+<td class="text-left"><p><strong>Exchange Sort</strong> – Mengandalkan pertukaran nilai secara terus-menerus.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Stabilitas</strong></p></td>
+<td class="text-left"><p><strong>Stable</strong> – Tidak mengubah urutan elemen yang nilainya sama.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Optimasi</strong></p></td>
+<td class="text-left"><p>Bisa dihentikan lebih awal jika dalam satu putaran tidak terjadi pertukaran sama sekali (artinya data sudah urut).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="kelebihan-kekurangan">
+<h2>Kelebihan &amp; Kekurangan<a class="headerlink" href="#kelebihan-kekurangan" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Kelebihan:</strong> Sangat mudah dipahami dan diimplementasikan dalam kode program. Tidak membutuhkan memori tambahan (<em>In-place</em>).</p></li>
+<li><p><strong>Kekurangan:</strong> Sangat tidak efisien untuk data dalam jumlah besar karena jumlah perbandingan yang dilakukan sangat banyak.</p></li>
+</ul>
+<p>Apakah kamu ingin melihat contoh kode Python untuk Bubble Sort ini, atau ingin membandingkannya dengan algoritma lain?</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Bubble Sort asc cek dari depan</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">bubble_sort</span><span class="p">(</span><span class="n">arr</span><span class="p">):</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">arr</span><span class="p">)</span>
+    
+    <span class="c1"># Melakukan iterasi di seluruh elemen array</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+        <span class="c1"># Flag untuk optimasi: jika tidak ada pertukaran, data sudah urut</span>
+        <span class="n">swapped</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+        
+        <span class="c1"># Bandingkan elemen yang berdekatan</span>
+        <span class="c1"># (n-i-1) karena i elemen terakhir sudah pasti berada di posisi yang benar</span>
+        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">n</span> <span class="o">-</span> <span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">arr</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">arr</span><span class="p">[</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]:</span>
+                <span class="c1"># Tukar posisi jika elemen kiri &gt; elemen kanan</span>
+                <span class="n">arr</span><span class="p">[</span><span class="n">j</span><span class="p">],</span> <span class="n">arr</span><span class="p">[</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">arr</span><span class="p">[</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">],</span> <span class="n">arr</span><span class="p">[</span><span class="n">j</span><span class="p">]</span>
+                <span class="n">swapped</span> <span class="o">=</span> <span class="kc">True</span>
+                <span class="nb">print</span><span class="p">(</span><span class="n">arr</span><span class="p">)</span>
+        
+        <span class="c1"># Jika tidak ada yang ditukar dalam satu putaran, hentikan loop</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">swapped</span><span class="p">:</span>
+            <span class="k">break</span>
+    <span class="k">return</span> <span class="n">arr</span>
+
+<span class="c1"># Contoh Penggunaan:</span>
+<span class="n">data</span> <span class="o">=</span> <span class="p">[</span><span class="mi">8</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Data sebelum diurutkan:&quot;</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span>
+
+<span class="n">sorted_data</span> <span class="o">=</span> <span class="n">bubble_sort</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Data setelah diurutkan:&quot;</span><span class="p">,</span> <span class="n">sorted_data</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Data sebelum diurutkan: [8, 5, 3, 1]
+0
+[5, 8, 3, 1]
+[5, 3, 8, 1]
+[5, 3, 1, 8]
+1
+[3, 5, 1, 8]
+[3, 1, 5, 8]
+2
+[1, 3, 5, 8]
+3
+Data setelah diurutkan: [1, 3, 5, 8]
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># bubble sort asc cek dari belakanng ke depan</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">bubble_sort_dari_belakang</span><span class="p">(</span><span class="n">arr</span><span class="p">):</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">arr</span><span class="p">)</span>
+    
+    <span class="c1"># i mengontrol berapa banyak elemen di DEPAN yang sudah urut</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+        <span class="n">swapped</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Putaran ke-</span><span class="si">{</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="si">}</span><span class="s2">:&quot;</span><span class="p">)</span>
+        
+        <span class="c1"># j mulai dari index paling terakhir (n-1)</span>
+        <span class="c1"># j bergerak mundur sampai ke index i</span>
+        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">):</span>
+            <span class="c1"># Bandingkan elemen kanan dengan elemen kirinya</span>
+            <span class="k">if</span> <span class="n">arr</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">arr</span><span class="p">[</span><span class="n">j</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]:</span>
+                <span class="c1"># Tukar posisi jika elemen kanan lebih kecil dari kiri</span>
+                <span class="n">arr</span><span class="p">[</span><span class="n">j</span><span class="p">],</span> <span class="n">arr</span><span class="p">[</span><span class="n">j</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">arr</span><span class="p">[</span><span class="n">j</span> <span class="o">-</span> <span class="mi">1</span><span class="p">],</span> <span class="n">arr</span><span class="p">[</span><span class="n">j</span><span class="p">]</span>
+                <span class="n">swapped</span> <span class="o">=</span> <span class="kc">True</span>
+                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">arr</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        
+        <span class="c1"># Jika tidak ada yang ditukar, berarti sudah urut</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">swapped</span><span class="p">:</span>
+            <span class="k">break</span>
+            
+    <span class="k">return</span> <span class="n">arr</span>
+
+<span class="c1"># Contoh Penggunaan:</span>
+<span class="n">data</span> <span class="o">=</span> <span class="p">[</span><span class="mi">64</span><span class="p">,</span> <span class="mi">34</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">90</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Data sebelum diurutkan:&quot;</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span>
+
+<span class="n">sorted_data</span> <span class="o">=</span> <span class="n">bubble_sort_dari_belakang</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Data setelah diurutkan:&quot;</span><span class="p">,</span> <span class="n">sorted_data</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Data sebelum diurutkan: [64, 34, 25, 12, 22, 11, 90]
+Putaran ke-1:
+[64, 34, 25, 12, 11, 22, 90]
+[64, 34, 25, 11, 12, 22, 90]
+[64, 34, 11, 25, 12, 22, 90]
+[64, 11, 34, 25, 12, 22, 90]
+[11, 64, 34, 25, 12, 22, 90]
+Putaran ke-2:
+[11, 64, 34, 12, 25, 22, 90]
+[11, 64, 12, 34, 25, 22, 90]
+[11, 12, 64, 34, 25, 22, 90]
+Putaran ke-3:
+[11, 12, 64, 34, 22, 25, 90]
+[11, 12, 64, 22, 34, 25, 90]
+[11, 12, 22, 64, 34, 25, 90]
+Putaran ke-4:
+[11, 12, 22, 64, 25, 34, 90]
+[11, 12, 22, 25, 64, 34, 90]
+Putaran ke-5:
+[11, 12, 22, 25, 34, 64, 90]
+Putaran ke-6:
+
+Data setelah diurutkan: [11, 12, 22, 25, 34, 64, 90]
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># bubble sort desc cek dari belakang</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">bubble_sort_descending</span><span class="p">(</span><span class="n">arr</span><span class="p">):</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">arr</span><span class="p">)</span>
+    
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+        <span class="n">swapped</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Putaran ke-</span><span class="si">{</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="si">}</span><span class="s2">:&quot;</span><span class="p">)</span>
+        
+        <span class="c1"># Mulai dari index paling belakang, bergerak mundur ke depan</span>
+        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">):</span>
+            
+            <span class="c1"># PERUBAHAN DI SINI:</span>
+            <span class="c1"># Jika elemen kanan LEBIH BESAR dari elemen kirinya, tukar ke depan</span>
+            <span class="k">if</span> <span class="n">arr</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">arr</span><span class="p">[</span><span class="n">j</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]:</span>
+                <span class="n">arr</span><span class="p">[</span><span class="n">j</span><span class="p">],</span> <span class="n">arr</span><span class="p">[</span><span class="n">j</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">arr</span><span class="p">[</span><span class="n">j</span> <span class="o">-</span> <span class="mi">1</span><span class="p">],</span> <span class="n">arr</span><span class="p">[</span><span class="n">j</span><span class="p">]</span>
+                <span class="n">swapped</span> <span class="o">=</span> <span class="kc">True</span>
+                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Tukar </span><span class="si">{</span><span class="n">arr</span><span class="p">[</span><span class="n">j</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2"> &lt; </span><span class="si">{</span><span class="n">arr</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">arr</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">swapped</span><span class="p">:</span>
+            <span class="k">break</span>
+            
+    <span class="k">return</span> <span class="n">arr</span>
+
+<span class="c1"># Contoh Penggunaan:</span>
+<span class="n">data</span> <span class="o">=</span> <span class="p">[</span><span class="mi">11</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">34</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">90</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Data sebelum diurutkan:&quot;</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span>
+
+<span class="n">sorted_data</span> <span class="o">=</span> <span class="n">bubble_sort_descending</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Hasil Akhir (Descending):&quot;</span><span class="p">,</span> <span class="n">sorted_data</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Data sebelum diurutkan: [11, 22, 12, 25, 34, 64, 90]
+Putaran ke-1:
+  Tukar 90 &lt; 64: [11, 22, 12, 25, 34, 90, 64]
+  Tukar 90 &lt; 34: [11, 22, 12, 25, 90, 34, 64]
+  Tukar 90 &lt; 25: [11, 22, 12, 90, 25, 34, 64]
+  Tukar 90 &lt; 12: [11, 22, 90, 12, 25, 34, 64]
+  Tukar 90 &lt; 22: [11, 90, 22, 12, 25, 34, 64]
+  Tukar 90 &lt; 11: [90, 11, 22, 12, 25, 34, 64]
+Putaran ke-2:
+  Tukar 64 &lt; 34: [90, 11, 22, 12, 25, 64, 34]
+  Tukar 64 &lt; 25: [90, 11, 22, 12, 64, 25, 34]
+  Tukar 64 &lt; 12: [90, 11, 22, 64, 12, 25, 34]
+  Tukar 64 &lt; 22: [90, 11, 64, 22, 12, 25, 34]
+  Tukar 64 &lt; 11: [90, 64, 11, 22, 12, 25, 34]
+Putaran ke-3:
+  Tukar 34 &lt; 25: [90, 64, 11, 22, 12, 34, 25]
+  Tukar 34 &lt; 12: [90, 64, 11, 22, 34, 12, 25]
+  Tukar 34 &lt; 22: [90, 64, 11, 34, 22, 12, 25]
+  Tukar 34 &lt; 11: [90, 64, 34, 11, 22, 12, 25]
+Putaran ke-4:
+  Tukar 25 &lt; 12: [90, 64, 34, 11, 22, 25, 12]
+  Tukar 25 &lt; 22: [90, 64, 34, 11, 25, 22, 12]
+  Tukar 25 &lt; 11: [90, 64, 34, 25, 11, 22, 12]
+Putaran ke-5:
+  Tukar 22 &lt; 11: [90, 64, 34, 25, 22, 11, 12]
+Putaran ke-6:
+  Tukar 12 &lt; 11: [90, 64, 34, 25, 22, 12, 11]
+Putaran ke-7:
+
+Hasil Akhir (Descending): [90, 64, 34, 25, 22, 12, 11]
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># bubble sort desc cek dari depan</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">bubble_sort_depan_descending</span><span class="p">(</span><span class="n">arr</span><span class="p">):</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">arr</span><span class="p">)</span>
+    
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+        <span class="n">swapped</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Putaran ke-</span><span class="si">{</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="si">}</span><span class="s2">:&quot;</span><span class="p">)</span>
+        
+        <span class="c1"># J mulai dari depan (0) sampai ke batas yang belum urut (n-i-1)</span>
+        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">n</span> <span class="o">-</span> <span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">):</span>
+            
+            <span class="c1"># CEK DARI DEPAN:</span>
+            <span class="c1"># Jika angka di kiri LEBIH KECIL dari angka di kanan,</span>
+            <span class="c1"># tukar agar yang kecil geser ke belakang (kanan).</span>
+            <span class="k">if</span> <span class="n">arr</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">arr</span><span class="p">[</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]:</span>
+                <span class="n">arr</span><span class="p">[</span><span class="n">j</span><span class="p">],</span> <span class="n">arr</span><span class="p">[</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">arr</span><span class="p">[</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">],</span> <span class="n">arr</span><span class="p">[</span><span class="n">j</span><span class="p">]</span>
+                <span class="n">swapped</span> <span class="o">=</span> <span class="kc">True</span>
+                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Tukar </span><span class="si">{</span><span class="n">arr</span><span class="p">[</span><span class="n">j</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2"> &gt; </span><span class="si">{</span><span class="n">arr</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">arr</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        
+        <span class="c1"># Jika satu putaran tidak ada pertukaran, artinya sudah rapi</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">swapped</span><span class="p">:</span>
+            <span class="k">break</span>
+            
+    <span class="k">return</span> <span class="n">arr</span>
+
+<span class="c1"># Contoh Penggunaan:</span>
+<span class="n">data</span> <span class="o">=</span> <span class="p">[</span><span class="mi">12</span><span class="p">,</span> <span class="mi">45</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">23</span><span class="p">,</span> <span class="mi">56</span><span class="p">,</span> <span class="mi">10</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Data Awal:&quot;</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span>
+
+<span class="n">hasil</span> <span class="o">=</span> <span class="n">bubble_sort_depan_descending</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Hasil Akhir (Besar ke Kecil):&quot;</span><span class="p">,</span> <span class="n">hasil</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Data Awal: [12, 45, 7, 23, 56, 10]
+Putaran ke-1:
+  Tukar 12 &gt; 45: [45, 12, 7, 23, 56, 10]
+  Tukar 7 &gt; 23: [45, 12, 23, 7, 56, 10]
+  Tukar 7 &gt; 56: [45, 12, 23, 56, 7, 10]
+  Tukar 7 &gt; 10: [45, 12, 23, 56, 10, 7]
+Putaran ke-2:
+  Tukar 12 &gt; 23: [45, 23, 12, 56, 10, 7]
+  Tukar 12 &gt; 56: [45, 23, 56, 12, 10, 7]
+Putaran ke-3:
+  Tukar 23 &gt; 56: [45, 56, 23, 12, 10, 7]
+Putaran ke-4:
+  Tukar 45 &gt; 56: [56, 45, 23, 12, 10, 7]
+Putaran ke-5:
+
+Hasil Akhir (Besar ke Kecil): [56, 45, 23, 12, 10, 7]
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># menghitung jumlah swap </span>
+
+<span class="c1"># Bubble Sort dengan hitung jumlah swap</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">bubble_sort_with_count</span><span class="p">(</span><span class="n">arr</span><span class="p">):</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">arr</span><span class="p">)</span>
+    <span class="n">total_swap</span> <span class="o">=</span> <span class="mi">0</span>  <span class="c1"># Inisialisasi counter swap</span>
+    
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+        <span class="n">swapped_in_round</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Iterasi ke-</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        
+        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">n</span> <span class="o">-</span> <span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">arr</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">arr</span><span class="p">[</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]:</span>
+                <span class="c1"># Proses Tukar</span>
+                <span class="n">arr</span><span class="p">[</span><span class="n">j</span><span class="p">],</span> <span class="n">arr</span><span class="p">[</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">arr</span><span class="p">[</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">],</span> <span class="n">arr</span><span class="p">[</span><span class="n">j</span><span class="p">]</span>
+                
+                <span class="n">total_swap</span> <span class="o">+=</span> <span class="mi">1</span>      <span class="c1"># Tambah hitungan setiap ada pertukaran</span>
+                <span class="n">swapped_in_round</span> <span class="o">=</span> <span class="kc">True</span>
+                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Swap ke-</span><span class="si">{</span><span class="n">total_swap</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">arr</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        
+        <span class="c1"># Jika satu putaran tidak ada pertukaran sama sekali</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">swapped_in_round</span><span class="p">:</span>
+            <span class="k">break</span>
+            
+    <span class="k">return</span> <span class="n">arr</span><span class="p">,</span> <span class="n">total_swap</span>
+
+<span class="c1"># Contoh Penggunaan:</span>
+<span class="n">data</span> <span class="o">=</span> <span class="p">[</span><span class="mi">64</span><span class="p">,</span> <span class="mi">34</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">90</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Data sebelum diurutkan:&quot;</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;-&quot;</span> <span class="o">*</span> <span class="mi">30</span><span class="p">)</span>
+
+<span class="n">sorted_data</span><span class="p">,</span> <span class="n">jumlah_swap</span> <span class="o">=</span> <span class="n">bubble_sort_with_count</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;-&quot;</span> <span class="o">*</span> <span class="mi">30</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Data setelah diurutkan:&quot;</span><span class="p">,</span> <span class="n">sorted_data</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Total terjadi pertukaran (swap):&quot;</span><span class="p">,</span> <span class="n">jumlah_swap</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Data sebelum diurutkan: [64, 34, 25, 12, 22, 11, 90]
+------------------------------
+Iterasi ke-0
+  Swap ke-1: [34, 64, 25, 12, 22, 11, 90]
+  Swap ke-2: [34, 25, 64, 12, 22, 11, 90]
+  Swap ke-3: [34, 25, 12, 64, 22, 11, 90]
+  Swap ke-4: [34, 25, 12, 22, 64, 11, 90]
+  Swap ke-5: [34, 25, 12, 22, 11, 64, 90]
+Iterasi ke-1
+  Swap ke-6: [25, 34, 12, 22, 11, 64, 90]
+  Swap ke-7: [25, 12, 34, 22, 11, 64, 90]
+  Swap ke-8: [25, 12, 22, 34, 11, 64, 90]
+  Swap ke-9: [25, 12, 22, 11, 34, 64, 90]
+Iterasi ke-2
+  Swap ke-10: [12, 25, 22, 11, 34, 64, 90]
+  Swap ke-11: [12, 22, 25, 11, 34, 64, 90]
+  Swap ke-12: [12, 22, 11, 25, 34, 64, 90]
+Iterasi ke-3
+  Swap ke-13: [12, 11, 22, 25, 34, 64, 90]
+Iterasi ke-4
+  Swap ke-14: [11, 12, 22, 25, 34, 64, 90]
+Iterasi ke-5
+------------------------------
+Data setelah diurutkan: [11, 12, 22, 25, 34, 64, 90]
+Total terjadi pertukaran (swap): 14
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># bubble sort nama</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">bubble_sort_nama</span><span class="p">(</span><span class="n">arr</span><span class="p">):</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">arr</span><span class="p">)</span>
+    
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+        <span class="n">swapped</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="c1"># Loop j mengecek dari depan ke belakang</span>
+        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">n</span> <span class="o">-</span> <span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">):</span>
+            <span class="c1"># Membandingkan abjad nama saat ini dengan nama di sebelahnya</span>
+            <span class="k">if</span> <span class="n">arr</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">&gt;</span> <span class="n">arr</span><span class="p">[</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">lower</span><span class="p">():</span>
+                <span class="c1"># Jika abjad arr[j] lebih besar (lebih akhir), tukar ke belakang</span>
+                <span class="n">arr</span><span class="p">[</span><span class="n">j</span><span class="p">],</span> <span class="n">arr</span><span class="p">[</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">arr</span><span class="p">[</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">],</span> <span class="n">arr</span><span class="p">[</span><span class="n">j</span><span class="p">]</span>
+                <span class="n">swapped</span> <span class="o">=</span> <span class="kc">True</span>
+        
+        <span class="c1"># Jika tidak ada yang ditukar dalam satu putaran, hentikan</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">swapped</span><span class="p">:</span>
+            <span class="k">break</span>
+            
+    <span class="k">return</span> <span class="n">arr</span>
+
+<span class="c1"># Contoh Penggunaan:</span>
+<span class="n">daftar_nama</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Zidny&quot;</span><span class="p">,</span> <span class="s2">&quot;Andi&quot;</span><span class="p">,</span> <span class="s2">&quot;Budi&quot;</span><span class="p">,</span> <span class="s2">&quot;Siti&quot;</span><span class="p">,</span> <span class="s2">&quot;Caca&quot;</span><span class="p">,</span> <span class="s2">&quot;Deni&quot;</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Sebelum urut:&quot;</span><span class="p">,</span> <span class="n">daftar_nama</span><span class="p">)</span>
+
+<span class="n">hasil</span> <span class="o">=</span> <span class="n">bubble_sort_nama</span><span class="p">(</span><span class="n">daftar_nama</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Setelah urut (A-Z):&quot;</span><span class="p">,</span> <span class="n">hasil</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Sebelum urut: [&#39;Zidny&#39;, &#39;Andi&#39;, &#39;Budi&#39;, &#39;Siti&#39;, &#39;Caca&#39;, &#39;Deni&#39;]
+Setelah urut (A-Z): [&#39;Andi&#39;, &#39;Budi&#39;, &#39;Caca&#39;, &#39;Deni&#39;, &#39;Siti&#39;, &#39;Zidny&#39;]
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># bubble sort nama desc</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">bubble_sort_nama_desc</span><span class="p">(</span><span class="n">arr</span><span class="p">):</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">arr</span><span class="p">)</span>
+    <span class="n">total_swap</span> <span class="o">=</span> <span class="mi">0</span>
+    
+    <span class="c1"># Loop utama untuk setiap elemen</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+        <span class="n">swapped</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Putaran ke-</span><span class="si">{</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="si">}</span><span class="s2">:&quot;</span><span class="p">)</span>
+        
+        <span class="c1"># Loop untuk membandingkan tetangga (dari depan ke belakang)</span>
+        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">n</span> <span class="o">-</span> <span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">):</span>
+            
+            <span class="c1"># LOGIKA DESCENDING:</span>
+            <span class="c1"># Jika abjad kiri lebih kecil (&lt;) dari abjad kanan, tukar ke belakang.</span>
+            <span class="c1"># Menggunakan .lower() agar &#39;Z&#39; tetap lebih besar dari &#39;a&#39;.</span>
+            <span class="k">if</span> <span class="n">arr</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">arr</span><span class="p">[</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">lower</span><span class="p">():</span>
+                <span class="c1"># Proses Pertukaran (Swap)</span>
+                <span class="n">arr</span><span class="p">[</span><span class="n">j</span><span class="p">],</span> <span class="n">arr</span><span class="p">[</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">arr</span><span class="p">[</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">],</span> <span class="n">arr</span><span class="p">[</span><span class="n">j</span><span class="p">]</span>
+                
+                <span class="n">total_swap</span> <span class="o">+=</span> <span class="mi">1</span>
+                <span class="n">swapped</span> <span class="o">=</span> <span class="kc">True</span>
+                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Swap: </span><span class="si">{</span><span class="n">arr</span><span class="p">[</span><span class="n">j</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2"> &lt; </span><span class="si">{</span><span class="n">arr</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="si">}</span><span class="s2"> -&gt; </span><span class="si">{</span><span class="n">arr</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        
+        <span class="c1"># Optimasi: Jika dalam satu putaran tidak ada swap, maka sudah urut</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">swapped</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;  (Sudah urut, proses dihentikan)&quot;</span><span class="p">)</span>
+            <span class="k">break</span>
+            
+    <span class="k">return</span> <span class="n">arr</span><span class="p">,</span> <span class="n">total_swap</span>
+
+<span class="c1"># --- Contoh Penggunaan ---</span>
+
+<span class="c1"># Daftar nama acak</span>
+<span class="n">daftar_nama</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Budi&quot;</span><span class="p">,</span> <span class="s2">&quot;Zidny&quot;</span><span class="p">,</span> <span class="s2">&quot;Andi&quot;</span><span class="p">,</span> <span class="s2">&quot;Siti&quot;</span><span class="p">,</span> <span class="s2">&quot;Deni&quot;</span><span class="p">,</span> <span class="s2">&quot;Caca&quot;</span><span class="p">]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Data Awal           :&quot;</span><span class="p">,</span> <span class="n">daftar_nama</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;-&quot;</span> <span class="o">*</span> <span class="mi">50</span><span class="p">)</span>
+
+<span class="c1"># Menjalankan fungsi</span>
+<span class="n">hasil_urut</span><span class="p">,</span> <span class="n">jumlah_pertukaran</span> <span class="o">=</span> <span class="n">bubble_sort_nama_desc</span><span class="p">(</span><span class="n">daftar_nama</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;-&quot;</span> <span class="o">*</span> <span class="mi">50</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Hasil Urut (Z ke A) :&quot;</span><span class="p">,</span> <span class="n">hasil_urut</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Total Pertukaran    :&quot;</span><span class="p">,</span> <span class="n">jumlah_pertukaran</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Data Awal           : [&#39;Budi&#39;, &#39;Zidny&#39;, &#39;Andi&#39;, &#39;Siti&#39;, &#39;Deni&#39;, &#39;Caca&#39;]
+--------------------------------------------------
+Putaran ke-1:
+  Swap: Budi &lt; Zidny -&gt; [&#39;Zidny&#39;, &#39;Budi&#39;, &#39;Andi&#39;, &#39;Siti&#39;, &#39;Deni&#39;, &#39;Caca&#39;]
+  Swap: Andi &lt; Siti -&gt; [&#39;Zidny&#39;, &#39;Budi&#39;, &#39;Siti&#39;, &#39;Andi&#39;, &#39;Deni&#39;, &#39;Caca&#39;]
+  Swap: Andi &lt; Deni -&gt; [&#39;Zidny&#39;, &#39;Budi&#39;, &#39;Siti&#39;, &#39;Deni&#39;, &#39;Andi&#39;, &#39;Caca&#39;]
+  Swap: Andi &lt; Caca -&gt; [&#39;Zidny&#39;, &#39;Budi&#39;, &#39;Siti&#39;, &#39;Deni&#39;, &#39;Caca&#39;, &#39;Andi&#39;]
+Putaran ke-2:
+  Swap: Budi &lt; Siti -&gt; [&#39;Zidny&#39;, &#39;Siti&#39;, &#39;Budi&#39;, &#39;Deni&#39;, &#39;Caca&#39;, &#39;Andi&#39;]
+  Swap: Budi &lt; Deni -&gt; [&#39;Zidny&#39;, &#39;Siti&#39;, &#39;Deni&#39;, &#39;Budi&#39;, &#39;Caca&#39;, &#39;Andi&#39;]
+  Swap: Budi &lt; Caca -&gt; [&#39;Zidny&#39;, &#39;Siti&#39;, &#39;Deni&#39;, &#39;Caca&#39;, &#39;Budi&#39;, &#39;Andi&#39;]
+Putaran ke-3:
+  (Sudah urut, proses dihentikan)
+--------------------------------------------------
+Hasil Urut (Z ke A) : [&#39;Zidny&#39;, &#39;Siti&#39;, &#39;Deni&#39;, &#39;Caca&#39;, &#39;Budi&#39;, &#39;Andi&#39;]
+Total Pertukaran    : 7
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="selection-sort">
+<h1>Selection Sort<a class="headerlink" href="#selection-sort" title="Link to this heading">#</a></h1>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Selection Sort</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">selection_sort</span><span class="p">(</span><span class="n">arr</span><span class="p">):</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">arr</span><span class="p">)</span>
+    
+    
+    <span class="c1"># Berjalan di setiap elemen array kecuali yang terakhir</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+        <span class="c1"># Anggap elemen pertama di bagian yang belum urut sebagai yang terkecil</span>
+        <span class="n">min_idx</span> <span class="o">=</span> <span class="n">i</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+        <span class="c1"># Cari elemen terkecil di sisa array yang belum urut</span>
+        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">arr</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">arr</span><span class="p">[</span><span class="n">min_idx</span><span class="p">]:</span>
+                <span class="n">min_idx</span> <span class="o">=</span> <span class="n">j</span>
+                
+                
+        <span class="c1"># Tukar elemen terkecil yang ditemukan dengan elemen di posisi i</span>
+        <span class="n">arr</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">arr</span><span class="p">[</span><span class="n">min_idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">arr</span><span class="p">[</span><span class="n">min_idx</span><span class="p">],</span> <span class="n">arr</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">arr</span><span class="p">)</span>
+        
+    <span class="k">return</span> <span class="n">arr</span>
+
+<span class="c1"># Contoh Penggunaan:</span>
+<span class="n">data</span> <span class="o">=</span>  <span class="p">[</span><span class="mi">9</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Data sebelum diurutkan:&quot;</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span>
+
+<span class="n">sorted_data</span> <span class="o">=</span> <span class="n">selection_sort</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Data setelah diurutkan:&quot;</span><span class="p">,</span> <span class="n">sorted_data</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Data sebelum diurutkan: [9, 4, 7, 1]
+0
+[1, 4, 7, 9]
+1
+[1, 4, 7, 9]
+2
+[1, 4, 7, 9]
+3
+[1, 4, 7, 9]
+Data setelah diurutkan: [1, 4, 7, 9]
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># selection sort DESC</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">selection_sort_desc</span><span class="p">(</span><span class="n">arr</span><span class="p">):</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">arr</span><span class="p">)</span>
+    
+    <span class="c1"># Berjalan di setiap elemen array</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+        <span class="c1"># 1. Anggap elemen saat ini (i) adalah yang TERBESAR (max_idx)</span>
+        <span class="n">max_idx</span> <span class="o">=</span> <span class="n">i</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Putaran </span><span class="si">{</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="si">}</span><span class="s2">:&quot;</span><span class="p">)</span>
+        
+        <span class="c1"># 2. Cari elemen TERBESAR di sisa array yang belum urut</span>
+        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+            <span class="c1"># UBAH DI SINI: ganti &lt; menjadi &gt;</span>
+            <span class="k">if</span> <span class="n">arr</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">arr</span><span class="p">[</span><span class="n">max_idx</span><span class="p">]:</span>
+                <span class="n">max_idx</span> <span class="o">=</span> <span class="n">j</span>
+        
+        <span class="c1"># 3. Tukar elemen terbesar yang ditemukan dengan elemen di posisi i</span>
+        <span class="n">arr</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">arr</span><span class="p">[</span><span class="n">max_idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">arr</span><span class="p">[</span><span class="n">max_idx</span><span class="p">],</span> <span class="n">arr</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;   Hasil swap: </span><span class="si">{</span><span class="n">arr</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        
+    <span class="k">return</span> <span class="n">arr</span>
+
+<span class="c1"># Contoh Penggunaan:</span>
+<span class="n">data</span> <span class="o">=</span> <span class="p">[</span><span class="mi">29</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="mi">37</span><span class="p">,</span> <span class="mi">13</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">9</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Data sebelum diurutkan:&quot;</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span>
+
+<span class="n">sorted_data</span> <span class="o">=</span> <span class="n">selection_sort_desc</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Data setelah diurutkan (Desc):&quot;</span><span class="p">,</span> <span class="n">sorted_data</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Data sebelum diurutkan: [29, 10, 14, 37, 13, 90, 10, 1, 5, 9]
+Putaran 1:
+   Hasil swap: [90, 10, 14, 37, 13, 29, 10, 1, 5, 9]
+Putaran 2:
+   Hasil swap: [90, 37, 14, 10, 13, 29, 10, 1, 5, 9]
+Putaran 3:
+   Hasil swap: [90, 37, 29, 10, 13, 14, 10, 1, 5, 9]
+Putaran 4:
+   Hasil swap: [90, 37, 29, 14, 13, 10, 10, 1, 5, 9]
+Putaran 5:
+   Hasil swap: [90, 37, 29, 14, 13, 10, 10, 1, 5, 9]
+Putaran 6:
+   Hasil swap: [90, 37, 29, 14, 13, 10, 10, 1, 5, 9]
+Putaran 7:
+   Hasil swap: [90, 37, 29, 14, 13, 10, 10, 1, 5, 9]
+Putaran 8:
+   Hasil swap: [90, 37, 29, 14, 13, 10, 10, 9, 5, 1]
+Putaran 9:
+   Hasil swap: [90, 37, 29, 14, 13, 10, 10, 9, 5, 1]
+Putaran 10:
+   Hasil swap: [90, 37, 29, 14, 13, 10, 10, 9, 5, 1]
+
+Data setelah diurutkan (Desc): [90, 37, 29, 14, 13, 10, 10, 9, 5, 1]
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># selection sort list huruf</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">selection_sort_nama</span><span class="p">(</span><span class="n">arr</span><span class="p">):</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">arr</span><span class="p">)</span>
+    
+    <span class="c1"># Iterasi di setiap posisi dalam list</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+        <span class="c1"># Anggap nama di posisi i adalah yang terkecil secara alfabet (paling awal)</span>
+        <span class="n">min_idx</span> <span class="o">=</span> <span class="n">i</span>
+        
+        <span class="c1"># Cari nama yang &quot;lebih awal&quot; abjadnya di sisa list</span>
+        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+            <span class="c1"># Membandingkan string (secara alfabet)</span>
+            <span class="c1"># Jika ingin Z ke A, cukup ganti &lt; menjadi &gt;</span>
+            <span class="k">if</span> <span class="n">arr</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">arr</span><span class="p">[</span><span class="n">min_idx</span><span class="p">]</span><span class="o">.</span><span class="n">lower</span><span class="p">():</span>
+                <span class="n">min_idx</span> <span class="o">=</span> <span class="n">j</span>
+        
+        <span class="c1"># Tukar posisi nama yang ditemukan ke depan</span>
+        <span class="n">arr</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">arr</span><span class="p">[</span><span class="n">min_idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">arr</span><span class="p">[</span><span class="n">min_idx</span><span class="p">],</span> <span class="n">arr</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Putaran </span><span class="si">{</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">arr</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        
+    <span class="k">return</span> <span class="n">arr</span>
+
+<span class="c1"># Contoh Penggunaan:</span>
+<span class="n">daftar_nama</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Zidny&quot;</span><span class="p">,</span> <span class="s2">&quot;Andi&quot;</span><span class="p">,</span> <span class="s2">&quot;Budi&quot;</span><span class="p">,</span> <span class="s2">&quot;Siti&quot;</span><span class="p">,</span> <span class="s2">&quot;Caca&quot;</span><span class="p">,</span> <span class="s2">&quot;Deni&quot;</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Nama sebelum urut:&quot;</span><span class="p">,</span> <span class="n">daftar_nama</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;-&quot;</span> <span class="o">*</span> <span class="mi">30</span><span class="p">)</span>
+
+<span class="n">hasil</span> <span class="o">=</span> <span class="n">selection_sort_nama</span><span class="p">(</span><span class="n">daftar_nama</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;-&quot;</span> <span class="o">*</span> <span class="mi">30</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Nama setelah urut (A-Z):&quot;</span><span class="p">,</span> <span class="n">hasil</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Nama sebelum urut: [&#39;Zidny&#39;, &#39;Andi&#39;, &#39;Budi&#39;, &#39;Siti&#39;, &#39;Caca&#39;, &#39;Deni&#39;]
+------------------------------
+Putaran 1: [&#39;Andi&#39;, &#39;Zidny&#39;, &#39;Budi&#39;, &#39;Siti&#39;, &#39;Caca&#39;, &#39;Deni&#39;]
+Putaran 2: [&#39;Andi&#39;, &#39;Budi&#39;, &#39;Zidny&#39;, &#39;Siti&#39;, &#39;Caca&#39;, &#39;Deni&#39;]
+Putaran 3: [&#39;Andi&#39;, &#39;Budi&#39;, &#39;Caca&#39;, &#39;Siti&#39;, &#39;Zidny&#39;, &#39;Deni&#39;]
+Putaran 4: [&#39;Andi&#39;, &#39;Budi&#39;, &#39;Caca&#39;, &#39;Deni&#39;, &#39;Zidny&#39;, &#39;Siti&#39;]
+Putaran 5: [&#39;Andi&#39;, &#39;Budi&#39;, &#39;Caca&#39;, &#39;Deni&#39;, &#39;Siti&#39;, &#39;Zidny&#39;]
+Putaran 6: [&#39;Andi&#39;, &#39;Budi&#39;, &#39;Caca&#39;, &#39;Deni&#39;, &#39;Siti&#39;, &#39;Zidny&#39;]
+------------------------------
+Nama setelah urut (A-Z): [&#39;Andi&#39;, &#39;Budi&#39;, &#39;Caca&#39;, &#39;Deni&#39;, &#39;Siti&#39;, &#39;Zidny&#39;]
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># selection sort nama desc</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">selection_sort_nama_desc</span><span class="p">(</span><span class="n">arr</span><span class="p">):</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">arr</span><span class="p">)</span>
+    <span class="n">total_swap</span> <span class="o">=</span> <span class="mi">0</span>
+    
+    <span class="c1"># Loop untuk setiap posisi yang akan diisi (dari depan ke belakang)</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+        <span class="c1"># 1. Anggap posisi i saat ini adalah yang terbesar (max_idx)</span>
+        <span class="n">max_idx</span> <span class="o">=</span> <span class="n">i</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Putaran ke-</span><span class="si">{</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="si">}</span><span class="s2">:&quot;</span><span class="p">)</span>
+        
+        <span class="c1"># 2. Cari nama dengan abjad paling akhir di sisa daftar</span>
+        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+            <span class="c1"># LOGIKA DESCENDING:</span>
+            <span class="c1"># Jika menemukan abjad yang lebih besar (akhir) dari max_idx saat ini</span>
+            <span class="k">if</span> <span class="n">arr</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">&gt;</span> <span class="n">arr</span><span class="p">[</span><span class="n">max_idx</span><span class="p">]</span><span class="o">.</span><span class="n">lower</span><span class="p">():</span>
+                <span class="n">max_idx</span> <span class="o">=</span> <span class="n">j</span>
+        
+        <span class="c1"># 3. Tukar hanya jika ditemukan nama yang lebih besar dari posisi awal</span>
+        <span class="k">if</span> <span class="n">max_idx</span> <span class="o">!=</span> <span class="n">i</span><span class="p">:</span>
+            <span class="n">arr</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">arr</span><span class="p">[</span><span class="n">max_idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">arr</span><span class="p">[</span><span class="n">max_idx</span><span class="p">],</span> <span class="n">arr</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+            <span class="n">total_swap</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Tukar: </span><span class="si">{</span><span class="n">arr</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">}</span><span class="s2"> ke depan. Hasil: </span><span class="si">{</span><span class="n">arr</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Posisi </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2"> sudah benar (</span><span class="si">{</span><span class="n">arr</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">}</span><span class="s2">)&quot;</span><span class="p">)</span>
+            
+    <span class="k">return</span> <span class="n">arr</span><span class="p">,</span> <span class="n">total_swap</span>
+
+<span class="c1"># --- Contoh Penggunaan ---</span>
+
+<span class="n">daftar_nama</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Budi&quot;</span><span class="p">,</span> <span class="s2">&quot;Zidny&quot;</span><span class="p">,</span> <span class="s2">&quot;Andi&quot;</span><span class="p">,</span> <span class="s2">&quot;Siti&quot;</span><span class="p">,</span> <span class="s2">&quot;Deni&quot;</span><span class="p">,</span> <span class="s2">&quot;Caca&quot;</span><span class="p">]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Data Awal           :&quot;</span><span class="p">,</span> <span class="n">daftar_nama</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;-&quot;</span> <span class="o">*</span> <span class="mi">50</span><span class="p">)</span>
+
+<span class="n">hasil_urut</span><span class="p">,</span> <span class="n">jumlah_pertukaran</span> <span class="o">=</span> <span class="n">selection_sort_nama_desc</span><span class="p">(</span><span class="n">daftar_nama</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;-&quot;</span> <span class="o">*</span> <span class="mi">50</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Hasil Urut (Z ke A) :&quot;</span><span class="p">,</span> <span class="n">hasil_urut</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Total Pertukaran    :&quot;</span><span class="p">,</span> <span class="n">jumlah_pertukaran</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Data Awal           : [&#39;Budi&#39;, &#39;Zidny&#39;, &#39;Andi&#39;, &#39;Siti&#39;, &#39;Deni&#39;, &#39;Caca&#39;]
+--------------------------------------------------
+Putaran ke-1:
+  Tukar: Zidny ke depan. Hasil: [&#39;Zidny&#39;, &#39;Budi&#39;, &#39;Andi&#39;, &#39;Siti&#39;, &#39;Deni&#39;, &#39;Caca&#39;]
+Putaran ke-2:
+  Tukar: Siti ke depan. Hasil: [&#39;Zidny&#39;, &#39;Siti&#39;, &#39;Andi&#39;, &#39;Budi&#39;, &#39;Deni&#39;, &#39;Caca&#39;]
+Putaran ke-3:
+  Tukar: Deni ke depan. Hasil: [&#39;Zidny&#39;, &#39;Siti&#39;, &#39;Deni&#39;, &#39;Budi&#39;, &#39;Andi&#39;, &#39;Caca&#39;]
+Putaran ke-4:
+  Tukar: Caca ke depan. Hasil: [&#39;Zidny&#39;, &#39;Siti&#39;, &#39;Deni&#39;, &#39;Caca&#39;, &#39;Andi&#39;, &#39;Budi&#39;]
+Putaran ke-5:
+  Tukar: Budi ke depan. Hasil: [&#39;Zidny&#39;, &#39;Siti&#39;, &#39;Deni&#39;, &#39;Caca&#39;, &#39;Budi&#39;, &#39;Andi&#39;]
+Putaran ke-6:
+  Posisi 5 sudah benar (Andi)
+--------------------------------------------------
+Hasil Urut (Z ke A) : [&#39;Zidny&#39;, &#39;Siti&#39;, &#39;Deni&#39;, &#39;Caca&#39;, &#39;Budi&#39;, &#39;Andi&#39;]
+Total Pertukaran    : 5
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="apa-yang-dicari-setiap-iterasi">
+<h1>Apa yang dicari setiap iterasi?<a class="headerlink" href="#apa-yang-dicari-setiap-iterasi" title="Link to this heading">#</a></h1>
+<p>Dalam algoritma <strong>Selection Sort</strong>, yang dicari pada setiap iterasi adalah <strong>elemen ekstrem</strong> (terkecil atau terbesar) dari bagian data yang belum terurut.</p>
+<p>Berikut adalah rincian spesifik mengenai apa yang dicari berdasarkan arah pengurutannya:</p>
+<section id="jika-urutan-menaik-ascending">
+<h2>1. Jika Urutan Menaik (<em>Ascending</em>)<a class="headerlink" href="#jika-urutan-menaik-ascending" title="Link to this heading">#</a></h2>
+<p>Pada setiap iterasi, algoritma akan mencari <strong>Nilai Minimum (Terkecil)</strong>.</p>
+<ul class="simple">
+<li><p><strong>Proses:</strong> Algoritma memindai sisa elemen yang belum terurut dari kiri ke kanan.</p></li>
+<li><p><strong>Tujuan:</strong> Menemukan angka paling kecil untuk dipindahkan ke posisi paling depan (indeks awal) dari bagian yang belum terurut tersebut.</p></li>
+</ul>
+</section>
+<section id="jika-urutan-menurun-descending">
+<h2>2. Jika Urutan Menurun (<em>Descending</em>)<a class="headerlink" href="#jika-urutan-menurun-descending" title="Link to this heading">#</a></h2>
+<p>Pada setiap iterasi, algoritma akan mencari <strong>Nilai Maksimum (Terbesar)</strong>.</p>
+<ul class="simple">
+<li><p><strong>Proses:</strong> Algoritma memindai sisa elemen yang belum terurut.</p></li>
+<li><p><strong>Tujuan:</strong> Menemukan angka paling besar untuk dipindahkan ke posisi paling depan dari bagian yang belum terurut tersebut.</p></li>
+</ul>
+<hr class="docutils" />
+</section>
+<section id="ilustrasi-cara-mencari">
+<h2>Ilustrasi Cara Mencari<a class="headerlink" href="#ilustrasi-cara-mencari" title="Link to this heading">#</a></h2>
+<p>Bayangkan kamu memiliki deretan angka: <code class="docutils literal notranslate"><span class="pre">[29,</span> <span class="pre">10,</span> <span class="pre">14,</span> <span class="pre">37,</span> <span class="pre">13]</span></code> (Ascending)</p>
+<ol class="arabic simple">
+<li><p><strong>Iterasi 1:</strong> Cari yang <strong>terkecil</strong> di seluruh deretan. Ketemu <code class="docutils literal notranslate"><span class="pre">10</span></code>. Tukar <code class="docutils literal notranslate"><span class="pre">10</span></code> dengan <code class="docutils literal notranslate"><span class="pre">29</span></code>.</p>
+<ul class="simple">
+<li><p>Hasil: <code class="docutils literal notranslate"><span class="pre">[10</span> <span class="pre">|</span> <span class="pre">29,</span> <span class="pre">14,</span> <span class="pre">37,</span> <span class="pre">13]</span></code></p></li>
+</ul>
+</li>
+<li><p><strong>Iterasi 2:</strong> Cari yang <strong>terkecil</strong> di sisa deretan (<code class="docutils literal notranslate"><span class="pre">29,</span> <span class="pre">14,</span> <span class="pre">37,</span> <span class="pre">13</span></code>). Ketemu <code class="docutils literal notranslate"><span class="pre">13</span></code>. Tukar <code class="docutils literal notranslate"><span class="pre">13</span></code> dengan <code class="docutils literal notranslate"><span class="pre">29</span></code>.</p>
+<ul class="simple">
+<li><p>Hasil: <code class="docutils literal notranslate"><span class="pre">[10,</span> <span class="pre">13</span> <span class="pre">|</span> <span class="pre">14,</span> <span class="pre">37,</span> <span class="pre">29]</span></code></p></li>
+</ul>
+</li>
+<li><p><strong>Iterasi 3:</strong> Cari yang <strong>terkecil</strong> di sisa deretan (<code class="docutils literal notranslate"><span class="pre">14,</span> <span class="pre">37,</span> <span class="pre">29</span></code>). Ketemu <code class="docutils literal notranslate"><span class="pre">14</span></code>. (Tetap di tempat karena sudah paling kecil).</p>
+<ul class="simple">
+<li><p>Hasil: <code class="docutils literal notranslate"><span class="pre">[10,</span> <span class="pre">13,</span> <span class="pre">14</span> <span class="pre">|</span> <span class="pre">37,</span> <span class="pre">29]</span></code></p></li>
+</ul>
+</li>
+</ol>
+<hr class="docutils" />
+</section>
+<section id="mengapa-disebut-selection">
+<h2>Mengapa Disebut “Selection”?<a class="headerlink" href="#mengapa-disebut-selection" title="Link to this heading">#</a></h2>
+<p>Disebut <strong>Selection</strong> (Pemilihan) karena inti dari setiap langkah algoritma ini adalah <strong>memilih</strong> satu elemen terbaik (paling kecil atau paling besar) dari sekumpulan data yang tersisa, lalu menempatkan elemen terpilih tersebut di posisi yang benar.</p>
+<p><strong>Perlu diingat:</strong> Meskipun sudah menemukan angka terkecil di tengah jalan, Selection Sort akan tetap mengecek sampai elemen terakhir dalam satu iterasi untuk memastikan tidak ada angka yang lebih kecil lagi. Inilah sebabnya mengapa ia selalu memiliki waktu eksekusi yang sama (<span class="math notranslate nohighlight">\(O(n^2)\)</span>), baik datanya sudah urut maupun belum.</p>
+</section>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="perbedaan-dengan-bubble-sort">
+<h1>Perbedaan dengan bubble sort.<a class="headerlink" href="#perbedaan-dengan-bubble-sort" title="Link to this heading">#</a></h1>
+<p>Meskipun <strong>Selection Sort</strong> dan <strong>Bubble Sort</strong> sering diajarkan bersamaan karena sama-sama sederhana dan memiliki efisiensi <span class="math notranslate nohighlight">\(O(n^2)\)</span>, keduanya memiliki perbedaan fundamental dalam cara memindahkan data.</p>
+<p>Perbedaan utamanya terletak pada <strong>jumlah pertukaran (swap)</strong> dan <strong>cara elemen bergerak</strong>.</p>
+<hr class="docutils" />
+<section id="perbedaan-utama-mekanisme-kerja">
+<h2>Perbedaan Utama: Mekanisme Kerja<a class="headerlink" href="#perbedaan-utama-mekanisme-kerja" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Fitur</p></th>
+<th class="head text-left"><p>Bubble Sort (Penggelembungan)</p></th>
+<th class="head text-left"><p>Selection Sort (Pemilihan)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>Konsep Dasar</strong></p></td>
+<td class="text-left"><p>Membandingkan <strong>tetangga</strong> dan menukarnya terus-menerus.</p></td>
+<td class="text-left"><p><strong>Mencari</strong> elemen terkecil/terbesar lalu menukarnya sekali di akhir.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Aksi Utama</strong></p></td>
+<td class="text-left"><p>Menukar elemen secara berulang kali dalam satu putaran.</p></td>
+<td class="text-left"><p>Hanya melakukan <strong>satu kali swap</strong> per putaran.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Gerakan Data</strong></p></td>
+<td class="text-left"><p>Elemen “merambat” sedikit demi sedikit ke posisi akhir.</p></td>
+<td class="text-left"><p>Elemen langsung “melompat” ke posisi yang benar.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Kinerja Swap</strong></p></td>
+<td class="text-left"><p><strong>Sangat banyak swap</strong>: Bisa melakukan banyak pertukaran dalam satu iterasi.</p></td>
+<td class="text-left"><p><strong>Minim swap</strong>: Maksimal hanya melakukan <span class="math notranslate nohighlight">\(n-1\)</span> pertukaran untuk seluruh proses.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Stabilitas</strong></p></td>
+<td class="text-left"><p><strong>Stabil</strong>: Tidak mengubah urutan elemen yang nilainya sama.</p></td>
+<td class="text-left"><p><strong>Tidak Stabil</strong>: Bisa mengubah urutan elemen yang nilainya sama.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<hr class="docutils" />
+</section>
+<section id="cara-kerja-secara-visual">
+<h2>1. Cara Kerja Secara Visual<a class="headerlink" href="#cara-kerja-secara-visual" title="Link to this heading">#</a></h2>
+<section id="id1">
+<h3><strong>Bubble Sort</strong><a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
+<p>Bayangkan gelembung udara di dalam air. Angka besar akan dibandingkan dengan tetangganya. Jika lebih besar, ia akan bertukar tempat. Proses ini terjadi berulang kali sampai angka tersebut “menguap” ke posisi paling belakang. Karena banyaknya pertukaran tetangga ini, Bubble Sort cenderung lebih lambat pada data acak yang besar.</p>
+</section>
+<section id="id2">
+<h3><strong>Selection Sort</strong><a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
+<p>Bayangkan kamu sedang memindai barisan angka untuk mencari yang paling kecil. Kamu menunjuk angka terkecil itu, lalu setelah selesai memindai sampai ujung, kamu langsung menukarnya dengan angka di posisi pertama. Tidak ada pertukaran tetangga di tengah jalan; hanya ada satu eksekusi tukar di akhir pencarian.</p>
+<hr class="docutils" />
+</section>
+</section>
+<section id="efisiensi-di-dunia-nyata">
+<h2>2. Efisiensi di Dunia Nyata<a class="headerlink" href="#efisiensi-di-dunia-nyata" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Keunggulan Bubble Sort:</strong>
+Memiliki fitur <strong>optimasi</strong>. Jika dalam satu putaran tidak ada satu pun swap yang terjadi, algoritma bisa langsung berhenti (artinya data sudah urut). Jika datamu sudah hampir urut, Bubble Sort bisa bekerja sangat cepat.</p></li>
+<li><p><strong>Keunggulan Selection Sort:</strong>
+Sangat unggul dalam meminimalkan aktivitas <strong>tulis ke memori</strong>. Jika menulis data ke penyimpanan jauh lebih lambat/mahal daripada sekadar membandingkannya (misal pada memori Flash atau sistem lama), Selection Sort lebih baik karena jumlah swap-nya sangat sedikit dan pasti.</p></li>
+</ul>
+<hr class="docutils" />
+</section>
+<section id="ringkasan-analogi">
+<h2>Ringkasan Analogi<a class="headerlink" href="#ringkasan-analogi" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Bubble Sort:</strong> Seperti menggeser orang di antrean satu per satu dengan tetangganya sampai orang yang paling tinggi berada di paling belakang.</p></li>
+<li><p><strong>Selection Sort:</strong> Seperti memindai seluruh antrean, menemukan orang paling pendek, lalu menyuruhnya bertukar tempat dengan orang yang berdiri di posisi paling depan.</p></li>
+</ul>
+<p>Dari kedua cara ini, manakah yang menurutmu lebih melelahkan jika kamu harus mengurutkan barisan orang yang sangat panjang secara manual?</p>
+</section>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="insert-sort">
+<h1>Insert Sort<a class="headerlink" href="#insert-sort" title="Link to this heading">#</a></h1>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="analogi-kartu">
+<h1>Analogi kartu.<a class="headerlink" href="#analogi-kartu" title="Link to this heading">#</a></h1>
+<p>Analogi kartu adalah cara paling populer dan efektif untuk memahami bagaimana <strong>Insertion Sort</strong> bekerja. Jika kamu pernah memegang tumpukan kartu di tangan dan mencoba mengurutkannya satu per satu, sebenarnya kamu sudah mempraktikkan algoritma ini secara alami.</p>
+<p>Berikut adalah penjelasan langkah-langkahnya:</p>
+<section id="membagi-tangan-menjadi-dua-bagian">
+<h2>1. Membagi Tangan Menjadi Dua Bagian<a class="headerlink" href="#membagi-tangan-menjadi-dua-bagian" title="Link to this heading">#</a></h2>
+<p>Bayangkan kamu memegang tumpukan kartu yang masih acak. Secara mental, kamu membagi tanganmu menjadi dua area:</p>
+<ul class="simple">
+<li><p><strong>Tangan Kiri:</strong> Area untuk kartu yang <strong>sudah urut</strong>. (Awalnya hanya berisi 1 kartu pertama).</p></li>
+<li><p><strong>Tangan Kanan:</strong> Area untuk kartu yang <strong>belum urut</strong>.</p></li>
+</ul>
+</section>
+<section id="mengambil-kartu-baru-key">
+<h2>2. Mengambil Kartu Baru (“Key”)<a class="headerlink" href="#mengambil-kartu-baru-key" title="Link to this heading">#</a></h2>
+<p>Kamu mengambil satu kartu dari tumpukan tangan kanan (kartu yang belum urut). Kartu ini kita sebut sebagai <strong>“Key”</strong> atau kartu yang sedang diproses.</p>
+</section>
+<section id="membandingkan-dan-mencari-celah">
+<h2>3. Membandingkan dan Mencari Celah<a class="headerlink" href="#membandingkan-dan-mencari-celah" title="Link to this heading">#</a></h2>
+<p>Sekarang, kamu melihat ke tangan kiri (area urut) dari arah kanan ke kiri:</p>
+<ul class="simple">
+<li><p>Kamu membandingkan kartu “Key” tersebut dengan kartu-kartu yang sudah ada di tangan kiri.</p></li>
+<li><p>Jika kartu di tangan kiri lebih besar (untuk <em>ascending</em>), kamu menggeser kartu tersebut ke posisi kanan untuk memberi ruang.</p></li>
+</ul>
+</section>
+<section id="menyelipkan-kartu">
+<h2>4. Menyelipkan Kartu<a class="headerlink" href="#menyelipkan-kartu" title="Link to this heading">#</a></h2>
+<p>Setelah menemukan posisi yang tepat—yaitu saat kartu di tangan kiri tidak lagi lebih besar dari “Key”—kamu <strong>menyelipkan</strong> kartu “Key” tersebut ke celah yang tersedia.</p>
+<hr class="docutils" />
+</section>
+<section id="contoh-simulasi">
+<h2>Contoh Simulasi:<a class="headerlink" href="#contoh-simulasi" title="Link to this heading">#</a></h2>
+<p>Misal kamu punya kartu: <strong>[5, 2, 9, 1]</strong></p>
+<ol class="arabic simple">
+<li><p><strong>Kartu [5]</strong> dianggap sudah urut di tangan kiri.</p></li>
+<li><p>Ambil <strong>[2]</strong>: Bandingkan dengan 5. Karena 2 &lt; 5, geser 5 ke kanan, selipkan 2 di depan.</p>
+<ul class="simple">
+<li><p><em>Hasil: [2, 5]</em></p></li>
+</ul>
+</li>
+<li><p>Ambil <strong>[9]</strong>: Bandingkan dengan 5. Karena 9 &gt; 5, jangan geser apa pun. Letakkan 9 di kanan 5.</p>
+<ul class="simple">
+<li><p><em>Hasil: [2, 5, 9]</em></p></li>
+</ul>
+</li>
+<li><p>Ambil <strong>[1]</strong>: Bandingkan dengan 9 (geser 9), bandingkan dengan 5 (geser 5), bandingkan dengan 2 (geser 2). Selipkan 1 di paling depan.</p>
+<ul class="simple">
+<li><p><em>Hasil Akhir: [1, 2, 5, 9]</em></p></li>
+</ul>
+</li>
+</ol>
+</section>
+<section id="mengapa-analogi-ini-cocok">
+<h2>Mengapa Analogi Ini Cocok?<a class="headerlink" href="#mengapa-analogi-ini-cocok" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Efisien untuk data kecil:</strong> Sama seperti kartu, jika jumlahnya sedikit, cara ini sangat cepat.</p></li>
+<li><p><strong>Satu per satu:</strong> Kamu tidak melihat seluruh kartu sekaligus untuk menukarnya (seperti Selection Sort), tapi kamu fokus pada satu kartu untuk ditaruh di tempat yang benar.</p></li>
+</ul>
+<p>Apakah analogi kartu ini membuat bayangan cara kerja <code class="docutils literal notranslate"><span class="pre">while</span></code> loop pada kode Insertion Sort tadi jadi lebih jelas?</p>
+</section>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="proses-pergeseran-elemen">
+<h1>Proses pergeseran elemen<a class="headerlink" href="#proses-pergeseran-elemen" title="Link to this heading">#</a></h1>
+<p>Proses pergeseran (<strong>shifting</strong>) adalah ciri khas yang membedakan <strong>Insertion Sort</strong> dari algoritma lain seperti Bubble Sort (yang menggunakan <em>swap</em> tetangga) atau Selection Sort (yang menukar posisi indeks).</p>
+<p>Dalam Insertion Sort, pergeseran terjadi di dalam <strong>Sorted Sublist</strong> (bagian kiri yang sudah urut) untuk memberi ruang bagi elemen baru yang ingin masuk.</p>
+<hr class="docutils" />
+<section id="tahapan-proses-pergeseran">
+<h2>Tahapan Proses Pergeseran<a class="headerlink" href="#tahapan-proses-pergeseran" title="Link to this heading">#</a></h2>
+<p>Berikut adalah detail apa yang terjadi di balik layar saat komputer melakukan pergeseran:</p>
+<ol class="arabic simple">
+<li><p><strong>Penentuan Target (<em>Key</em>):</strong>
+Satu elemen diambil dari bagian yang belum urut (tangan kanan) dan disimpan di variabel sementara yang disebut <code class="docutils literal notranslate"><span class="pre">key</span></code>. Posisi asal elemen ini sekarang dianggap sebagai “ruang kosong” potensial.</p></li>
+<li><p><strong>Pengecekan Mundur:</strong>
+Komputer membandingkan <code class="docutils literal notranslate"><span class="pre">key</span></code> dengan elemen di sebelah kirinya.</p>
+<ul class="simple">
+<li><p>Jika mengurutkan <strong>Ascending</strong>: Pergeseran terjadi jika elemen di kiri <strong>lebih besar</strong> dari <code class="docutils literal notranslate"><span class="pre">key</span></code>.</p></li>
+<li><p>Jika mengurutkan <strong>Descending</strong>: Pergeseran terjadi jika elemen di kiri <strong>lebih kecil</strong> dari <code class="docutils literal notranslate"><span class="pre">key</span></code>.</p></li>
+</ul>
+</li>
+<li><p><strong>Eksekusi Geser (<em>Shifting</em>):</strong>
+Elemen yang lebih besar/kecil tersebut disalin ke posisi kanannya. Ini tidak menghapus data, melainkan menumpuknya sementara. Inilah alasan mengapa kita harus menyimpan nilai elemen yang sedang diproses ke dalam variabel <code class="docutils literal notranslate"><span class="pre">key</span></code> terlebih dahulu, agar nilainya tidak hilang saat tertumpuk.</p></li>
+<li><p><strong>Penyisipan (<em>Insertion</em>):</strong>
+Setelah tidak ada lagi elemen di kiri yang perlu digeser, <code class="docutils literal notranslate"><span class="pre">key</span></code> diletakkan di celah terakhir yang ditinggalkan oleh elemen yang digeser tadi.</p></li>
+</ol>
+<hr class="docutils" />
+</section>
+<section id="ilustrasi-visual-pergeseran">
+<h2>Ilustrasi Visual Pergeseran<a class="headerlink" href="#ilustrasi-visual-pergeseran" title="Link to this heading">#</a></h2>
+<p>Misalkan kita ingin mengurutkan <strong>[3, 8, 5, 2]</strong> secara <strong>Ascending</strong>. Kita sampai pada angka <strong>5</strong> (sebagai <code class="docutils literal notranslate"><span class="pre">key</span></code>).</p>
+<ul class="simple">
+<li><p><strong>Kondisi awal:</strong> <code class="docutils literal notranslate"><span class="pre">[3,</span> <span class="pre">8,</span> <span class="pre">|</span> <span class="pre">5,</span> <span class="pre">2]</span></code> (Garis <code class="docutils literal notranslate"><span class="pre">|</span></code> memisahkan bagian urut dan belum urut).</p></li>
+<li><p><strong>Langkah 1:</strong> Simpan <code class="docutils literal notranslate"><span class="pre">key</span> <span class="pre">=</span> <span class="pre">5</span></code>. Bandingkan dengan <strong>8</strong>.</p></li>
+<li><p><strong>Langkah 2:</strong> Karena <strong>8 &gt; 5</strong>, maka <strong>8 digeser ke kanan</strong> (mengisi posisi asli 5).</p>
+<ul>
+<li><p>Kondisi sementara: <code class="docutils literal notranslate"><span class="pre">[3,</span> <span class="pre">8,</span> <span class="pre">8,</span> <span class="pre">2]</span></code> (Angka 8 muncul dua kali).</p></li>
+</ul>
+</li>
+<li><p><strong>Langkah 3:</strong> Bandingkan <code class="docutils literal notranslate"><span class="pre">key</span> <span class="pre">=</span> <span class="pre">5</span></code> dengan <strong>3</strong>.</p></li>
+<li><p><strong>Langkah 4:</strong> Karena <strong>3 &lt; 5</strong>, pergeseran berhenti.</p></li>
+<li><p><strong>Langkah 5:</strong> Sisipkan <code class="docutils literal notranslate"><span class="pre">key</span> <span class="pre">=</span> <span class="pre">5</span></code> ke posisi setelah angka 3.</p>
+<ul>
+<li><p>Kondisi akhir: <code class="docutils literal notranslate"><span class="pre">[3,</span> <span class="pre">5,</span> <span class="pre">8,</span> <span class="pre">2]</span></code>.</p></li>
+</ul>
+</li>
+</ul>
+<hr class="docutils" />
+</section>
+<section id="perbedaan-swap-vs-shift">
+<h2>Perbedaan “Swap” vs “Shift”<a class="headerlink" href="#perbedaan-swap-vs-shift" title="Link to this heading">#</a></h2>
+<p>Penting untuk memahami perbedaan ini agar kamu tidak tertukar dengan Bubble Sort:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Fitur</p></th>
+<th class="head text-left"><p>Bubble Sort (Swap)</p></th>
+<th class="head text-left"><p>Insertion Sort (Shift)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>Aksi</strong></p></td>
+<td class="text-left"><p>Menukar dua elemen yang berdampingan (A <span class="math notranslate nohighlight">\(\leftrightarrow\)</span> B).</p></td>
+<td class="text-left"><p>Menyalin elemen ke tetangganya (A <span class="math notranslate nohighlight">\(\rightarrow\)</span> posisi B).</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Penggunaan Memori</strong></p></td>
+<td class="text-left"><p>Membutuhkan variabel temp untuk setiap kali tukar.</p></td>
+<td class="text-left"><p>Hanya butuh satu variabel <code class="docutils literal notranslate"><span class="pre">key</span></code> di awal setiap putaran.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Gerakan</strong></p></td>
+<td class="text-left"><p>Seperti riak air yang bergerak ke ujung.</p></td>
+<td class="text-left"><p>Seperti kartu yang diselipkan, membuat elemen lain “mundur” teratur.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Proses pergeseran ini sangat efisien jika data sudah hampir urut, karena loop <code class="docutils literal notranslate"><span class="pre">while</span></code> yang melakukan pergeseran tidak akan berjalan (atau hanya berjalan sedikit), sehingga mempercepat waktu eksekusi secara signifikan.</p>
+</section>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="perbedaan-dengan-selection-sort">
+<h1>Perbedaan dengan selection sort<a class="headerlink" href="#perbedaan-dengan-selection-sort" title="Link to this heading">#</a></h1>
+<p>Meskipun <strong>Insertion Sort</strong> dan <strong>Selection Sort</strong> sama-sama memiliki kompleksitas waktu <span class="math notranslate nohighlight">\(O(n^2)\)</span>, cara keduanya bekerja di balik layar sangatlah berbeda.</p>
+<p>Perbedaan mendasar terletak pada <strong>strategi</strong> mereka dalam merapikan data: Selection Sort berfokus pada <strong>mencari elemen terkecil/terbesar</strong>, sedangkan Insertion Sort berfokus pada <strong>menyelipkan elemen ke posisi yang benar</strong>.</p>
+<hr class="docutils" />
+<section id="perbedaan-utama-strategi-vs-eksekusi">
+<h2>Perbedaan Utama: Strategi vs. Eksekusi<a class="headerlink" href="#perbedaan-utama-strategi-vs-eksekusi" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Fitur</p></th>
+<th class="head text-left"><p>Insertion Sort (Penyisipan)</p></th>
+<th class="head text-left"><p>Selection Sort (Pemilihan)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>Strategi Utama</strong></p></td>
+<td class="text-left"><p>Mengambil satu elemen dan <strong>menyelipkannya</strong> ke bagian yang sudah urut.</p></td>
+<td class="text-left"><p><strong>Mencari</strong> elemen terkecil dari bagian belum urut, lalu menukarnya ke depan.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Cara Kerja</strong></p></td>
+<td class="text-left"><p>Mirip mengurutkan kartu di tangan.</p></td>
+<td class="text-left"><p>Mirip mencari angka terkecil di papan tulis lalu dipindah ke awal.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Aksi Utama</strong></p></td>
+<td class="text-left"><p><strong>Pergeseran (Shifting)</strong> elemen ke kanan.</p></td>
+<td class="text-left"><p><strong>Pertukaran (Swapping)</strong> dua posisi elemen.</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Kondisi Terbaik</strong></p></td>
+<td class="text-left"><p>Sangat cepat jika data <strong>hampir urut</strong> (mendekati <span class="math notranslate nohighlight">\(O(n)\)</span>).</p></td>
+<td class="text-left"><p>Kecepatannya <strong>sama saja</strong>, baik data sudah urut maupun acak.</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Stabilitas</strong></p></td>
+<td class="text-left"><p><strong>Stabil</strong> (Urutan elemen dengan nilai sama tidak akan berubah).</p></td>
+<td class="text-left"><p><strong>Tidak Stabil</strong> (Dapat mengubah urutan elemen yang nilainya sama).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<hr class="docutils" />
+</section>
+<section id="id3">
+<h2>1. Cara Kerja Secara Visual<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<section id="insertion-sort-analogi-selip">
+<h3><strong>Insertion Sort (Analogi Selip)</strong><a class="headerlink" href="#insertion-sort-analogi-selip" title="Link to this heading">#</a></h3>
+<p>Di setiap langkah, bagian kiri dianggap “zona aman” (sudah urut). Algoritma mengambil satu elemen baru dari kanan, lalu membandingkannya mundur ke kiri. Selama elemen di kiri lebih besar, elemen tersebut <strong>digeser</strong> satu posisi ke kanan untuk membuat celah bagi elemen baru tersebut.</p>
+</section>
+<section id="selection-sort-analogi-pencarian">
+<h3><strong>Selection Sort (Analogi Pencarian)</strong><a class="headerlink" href="#selection-sort-analogi-pencarian" title="Link to this heading">#</a></h3>
+<p>Algoritma membagi array menjadi dua bagian. Ia memindai seluruh bagian yang belum urut untuk menemukan elemen paling kecil. Setelah ketemu, elemen itu langsung <strong>ditukar</strong> dengan elemen pertama di bagian yang belum urut. Ia tidak peduli seberapa urut datanya, ia akan selalu memindai semuanya sampai habis.</p>
+<hr class="docutils" />
+</section>
+</section>
+<section id="kapan-harus-menggunakan-yang-mana">
+<h2>2. Kapan Harus Menggunakan yang Mana?<a class="headerlink" href="#kapan-harus-menggunakan-yang-mana" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Pilih Insertion Sort jika:</strong></p>
+<ul>
+<li><p>Datamu kemungkinan besar <strong>sudah hampir urut</strong>.</p></li>
+<li><p>Datamu datang satu per satu secara bertahap (seperti <em>live data</em>), karena ia bisa langsung menyelipkan data baru ke posisi yang benar.</p></li>
+<li><p>Kamu membutuhkan algoritma yang stabil (menjaga urutan data yang sama).</p></li>
+</ul>
+</li>
+<li><p><strong>Pilih Selection Sort jika:</strong></p>
+<ul>
+<li><p><strong>Biaya menulis/menukar data sangat mahal.</strong> Karena Selection Sort hanya melakukan maksimal <span class="math notranslate nohighlight">\(n\)</span> kali pertukaran (<em>swap</em>), sedangkan Insertion Sort bisa melakukan ribuan pergeseran (<em>shift</em>).</p></li>
+<li><p>Kamu butuh algoritma yang jumlah langkah pertukarannya bisa diprediksi secara pasti.</p></li>
+</ul>
+</li>
+</ul>
+<hr class="docutils" />
+</section>
+<section id="ringkasan-cepat">
+<h2>Ringkasan Cepat<a class="headerlink" href="#ringkasan-cepat" title="Link to this heading">#</a></h2>
+<blockquote>
+<div><p><strong>Insertion Sort</strong> itu seperti merapikan barisan orang dengan cara menyuruh orang tersebut masuk ke sela-sela barisan, sedangkan <strong>Selection Sort</strong> itu seperti menunjuk orang paling pendek di kerumunan lalu menyuruhnya bertukar tempat dengan orang yang ada di paling depan.</p>
+</div></blockquote>
+<p>Dari kedua metode ini, mana yang menurutmu lebih efisien jika digunakan untuk mengurutkan 10 orang yang tingginya hampir sama tapi hanya satu orang yang berdiri di posisi salah?</p>
+</section>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="kapan-digunakan">
+<h1>Kapan digunakan?<a class="headerlink" href="#kapan-digunakan" title="Link to this heading">#</a></h1>
+<p>Meskipun secara teori kalah cepat dibanding algoritma modern seperti <strong>Quick Sort</strong> atau <strong>Merge Sort</strong>, <strong>Insertion Sort</strong> tetap menjadi pilihan utama dalam skenario-skenario spesifik tertentu.</p>
+<p>Berikut adalah kondisi kapan kamu sebaiknya menggunakan <strong>Insertion Sort</strong>:</p>
+<hr class="docutils" />
+<section id="data-berukuran-kecil">
+<h2>1. Data Berukuran Kecil<a class="headerlink" href="#data-berukuran-kecil" title="Link to this heading">#</a></h2>
+<p>Untuk jumlah elemen yang sedikit (biasanya di bawah 10-50 elemen), Insertion Sort sering kali lebih cepat daripada algoritma yang lebih kompleks. Hal ini karena:</p>
+<ul class="simple">
+<li><p><strong>Overhead yang rendah:</strong> Tidak membutuhkan rekursi atau alokasi memori tambahan yang rumit.</p></li>
+<li><p><strong>Konstanta waktu yang kecil:</strong> Langkah-langkah instruksinya sangat sederhana di tingkat CPU.</p></li>
+</ul>
+</section>
+<section id="data-yang-hampir-urut-nearly-sorted">
+<h2>2. Data yang “Hampir Urut” (<em>Nearly Sorted</em>)<a class="headerlink" href="#data-yang-hampir-urut-nearly-sorted" title="Link to this heading">#</a></h2>
+<p>Ini adalah skenario di mana Insertion Sort benar-benar bersinar. Jika datamu hanya memiliki sedikit elemen yang salah posisi, algoritma ini bekerja hampir secara instan (mendekati linear <span class="math notranslate nohighlight">\(O(n)\)</span>).</p>
+<blockquote>
+<div><p><strong>Contoh:</strong> Mengurutkan daftar nama yang baru saja ditambahi satu nama baru di bagian paling bawah.</p>
+</div></blockquote>
+</section>
+<section id="arus-data-masuk-secara-bertahap-online-sorting">
+<h2>3. Arus Data Masuk Secara Bertahap (<em>Online Sorting</em>)<a class="headerlink" href="#arus-data-masuk-secara-bertahap-online-sorting" title="Link to this heading">#</a></h2>
+<p>Jika kamu menerima data satu per satu (misalnya input dari pengguna secara <em>live</em>) dan ingin daftar tersebut tetap urut setiap kali data baru masuk, Insertion Sort adalah pilihan terbaik. Kamu tidak perlu mengulang sortir dari awal; cukup ambil data baru tersebut dan “selipkan” ke posisi yang benar.</p>
+</section>
+<section id="sebagai-bagian-dari-algoritma-hybrid">
+<h2>4. Sebagai Bagian dari Algoritma “Hybrid”<a class="headerlink" href="#sebagai-bagian-dari-algoritma-hybrid" title="Link to this heading">#</a></h2>
+<p>Banyak algoritma pengurutan canggih di dunia nyata (seperti <strong>Timsort</strong> yang digunakan di Python dan Java, atau <strong>Introsort</strong>) menggunakan Insertion Sort sebagai pendukung.</p>
+<ul class="simple">
+<li><p>Algoritma besar akan membagi data menjadi potongan-potongan kecil.</p></li>
+<li><p>Saat potongan data sudah cukup kecil (misal tinggal 16 elemen), algoritma tersebut akan memanggil Insertion Sort untuk menyelesaikannya karena lebih efisien pada skala kecil tersebut.</p></li>
+</ul>
+</section>
+<section id="memori-sangat-terbatas">
+<h2>5. Memori Sangat Terbatas<a class="headerlink" href="#memori-sangat-terbatas" title="Link to this heading">#</a></h2>
+<p>Insertion Sort adalah algoritma <strong>In-Place</strong>, artinya ia tidak membutuhkan memori tambahan untuk bekerja. Jika kamu membuat program untuk perangkat dengan RAM sangat kecil (seperti <em>microcontroller</em> atau sistem <em>embedded</em>), Insertion Sort sangat aman digunakan.</p>
+</section>
+<section id="membutuhkan-stabilitas-stable-sort">
+<h2>6. Membutuhkan Stabilitas (<em>Stable Sort</em>)<a class="headerlink" href="#membutuhkan-stabilitas-stable-sort" title="Link to this heading">#</a></h2>
+<p>Jika kamu perlu menjaga urutan elemen yang memiliki nilai sama, Insertion Sort adalah pilihan yang tepat.</p>
+<blockquote>
+<div><p><strong>Contoh:</strong> Kamu sudah mengurutkan daftar siswa berdasarkan <strong>Nama</strong>. Lalu kamu ingin mengurutkannya lagi berdasarkan <strong>Kelas</strong>. Dengan Insertion Sort, siswa di kelas yang sama akan tetap berurutan sesuai abjad nama mereka.</p>
+</div></blockquote>
+<hr class="docutils" />
+</section>
+<section id="kesimpulan-singkat">
+<h2>Kesimpulan Singkat:<a class="headerlink" href="#kesimpulan-singkat" title="Link to this heading">#</a></h2>
+<p>Gunakan <strong>Insertion Sort</strong> jika:</p>
+<ol class="arabic simple">
+<li><p>Elemennya <strong>sedikit</strong>.</p></li>
+<li><p>Datanya <strong>hampir urut</strong>.</p></li>
+<li><p>Kamu butuh <strong>stabilitas</strong> dan <strong>hemat memori</strong>.</p></li>
+</ol>
+<p>Apakah kamu sedang mengerjakan proyek tertentu yang membutuhkan pengurutan data dalam jumlah besar atau kecil?</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Insert Sort</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">insertion_sort</span><span class="p">(</span><span class="n">arr</span><span class="p">):</span>
+    <span class="c1"># Dimulai dari elemen kedua (indeks 1), </span>
+    <span class="c1"># karena elemen pertama dianggap sudah &quot;urut&quot; secara mandiri</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">arr</span><span class="p">)):</span>
+        <span class="n">key</span> <span class="o">=</span> <span class="n">arr</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>  <span class="c1"># Elemen yang akan disisipkan</span>
+        <span class="n">j</span> <span class="o">=</span> <span class="n">i</span> <span class="o">-</span> <span class="mi">1</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+        
+        <span class="c1"># Geser elemen-elemen yang lebih besar dari &#39;key&#39; ke arah kanan</span>
+        <span class="k">while</span> <span class="n">j</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">key</span> <span class="o">&lt;</span> <span class="n">arr</span><span class="p">[</span><span class="n">j</span><span class="p">]:</span>
+            <span class="n">arr</span><span class="p">[</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">arr</span><span class="p">[</span><span class="n">j</span><span class="p">]</span>
+            <span class="n">j</span> <span class="o">-=</span> <span class="mi">1</span>
+        
+        <span class="c1"># Tempatkan &#39;key&#39; di posisi yang benar</span>
+        <span class="n">arr</span><span class="p">[</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">key</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">arr</span><span class="p">)</span>
+        
+    <span class="k">return</span> <span class="n">arr</span>
+
+<span class="c1"># Contoh Penggunaan:</span>
+<span class="n">data</span> <span class="o">=</span> <span class="p">[</span><span class="mi">8</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Data sebelum diurutkan:&quot;</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span>
+
+<span class="n">sorted_data</span> <span class="o">=</span> <span class="n">insertion_sort</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Data setelah diurutkan:&quot;</span><span class="p">,</span> <span class="n">sorted_data</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Data sebelum diurutkan: [8, 3, 5, 2]
+1
+[3, 8, 5, 2]
+2
+[3, 5, 8, 2]
+3
+[2, 3, 5, 8]
+Data setelah diurutkan: [2, 3, 5, 8]
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># insert sort desc</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">insertion_sort_desc</span><span class="p">(</span><span class="n">arr</span><span class="p">):</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">arr</span><span class="p">)</span>
+    
+    <span class="c1"># Loop mulai dari indeks ke-1 (karena indeks 0 dianggap sudah terurut)</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+        <span class="c1"># Simpan nilai yang sedang diproses</span>
+        <span class="n">key</span> <span class="o">=</span> <span class="n">arr</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+        
+        <span class="c1"># Mulai bandingkan dengan elemen di sebelah kirinya</span>
+        <span class="n">j</span> <span class="o">=</span> <span class="n">i</span> <span class="o">-</span> <span class="mi">1</span>
+        
+        <span class="c1"># LOGIKA DESCENDING:</span>
+        <span class="c1"># Geser elemen ke kanan selama elemen tersebut lebih KECIL dari &#39;key&#39;</span>
+        <span class="k">while</span> <span class="n">j</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">arr</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">key</span><span class="p">:</span>
+            <span class="n">arr</span><span class="p">[</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">arr</span><span class="p">[</span><span class="n">j</span><span class="p">]</span>
+            <span class="n">j</span> <span class="o">-=</span> <span class="mi">1</span>
+            
+        <span class="c1"># Tempatkan &#39;key&#39; di posisi yang kosong</span>
+        <span class="n">arr</span><span class="p">[</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">key</span>
+        
+        <span class="c1"># Cetak proses tiap langkah (opsional)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Langkah ke-</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">arr</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        
+    <span class="k">return</span> <span class="n">arr</span>
+
+<span class="c1"># --- Uji Coba ---</span>
+<span class="n">data</span> <span class="o">=</span> <span class="p">[</span><span class="mi">12</span><span class="p">,</span> <span class="mi">45</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">23</span><span class="p">,</span> <span class="mi">56</span><span class="p">,</span> <span class="mi">10</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Data Awal:&quot;</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;-&quot;</span> <span class="o">*</span> <span class="mi">30</span><span class="p">)</span>
+
+<span class="n">hasil</span> <span class="o">=</span> <span class="n">insertion_sort_desc</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;-&quot;</span> <span class="o">*</span> <span class="mi">30</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Hasil Akhir (Desc):&quot;</span><span class="p">,</span> <span class="n">hasil</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Data Awal: [12, 45, 7, 23, 56, 10]
+------------------------------
+Langkah ke-1: [45, 12, 7, 23, 56, 10]
+Langkah ke-2: [45, 12, 7, 23, 56, 10]
+Langkah ke-3: [45, 23, 12, 7, 56, 10]
+Langkah ke-4: [56, 45, 23, 12, 7, 10]
+Langkah ke-5: [56, 45, 23, 12, 10, 7]
+------------------------------
+Hasil Akhir (Desc): [56, 45, 23, 12, 10, 7]
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># insert sort nama</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">insertion_sort_nama</span><span class="p">(</span><span class="n">arr</span><span class="p">):</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">arr</span><span class="p">)</span>
+    
+    <span class="c1"># Kita mulai dari indeks 1, karena elemen pertama (indeks 0) dianggap sudah &quot;terurut&quot;</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+        <span class="n">nama_saat_ini</span> <span class="o">=</span> <span class="n">arr</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+        <span class="n">j</span> <span class="o">=</span> <span class="n">i</span> <span class="o">-</span> <span class="mi">1</span>
+        
+        <span class="c1"># Bandingkan nama_saat_ini dengan nama-nama di sebelah kirinya</span>
+        <span class="c1"># Selama nama di kiri lebih besar abjadnya, geser ke kanan</span>
+        <span class="k">while</span> <span class="n">j</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">arr</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">&gt;</span> <span class="n">nama_saat_ini</span><span class="o">.</span><span class="n">lower</span><span class="p">():</span>
+            <span class="n">arr</span><span class="p">[</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">arr</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="c1"># Geser nama yang lebih besar ke kanan</span>
+            <span class="n">j</span> <span class="o">-=</span> <span class="mi">1</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Geser </span><span class="si">{</span><span class="n">arr</span><span class="p">[</span><span class="n">j</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">arr</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            
+        <span class="c1"># Selipkan nama_saat_ini di posisi yang kosong</span>
+        <span class="n">arr</span><span class="p">[</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">nama_saat_ini</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Putaran </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">nama_saat_ini</span><span class="si">}</span><span class="s2"> terselip. Hasil: </span><span class="si">{</span><span class="n">arr</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        
+    <span class="k">return</span> <span class="n">arr</span>
+
+<span class="c1"># Contoh Penggunaan:</span>
+<span class="n">daftar_nama</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Zidny&quot;</span><span class="p">,</span> <span class="s2">&quot;Andi&quot;</span><span class="p">,</span> <span class="s2">&quot;Budi&quot;</span><span class="p">,</span> <span class="s2">&quot;Siti&quot;</span><span class="p">,</span> <span class="s2">&quot;Caca&quot;</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Sebelum urut:&quot;</span><span class="p">,</span> <span class="n">daftar_nama</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;-&quot;</span> <span class="o">*</span> <span class="mi">30</span><span class="p">)</span>
+
+<span class="n">hasil</span> <span class="o">=</span> <span class="n">insertion_sort_nama</span><span class="p">(</span><span class="n">daftar_nama</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;-&quot;</span> <span class="o">*</span> <span class="mi">30</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Setelah urut (A-Z):&quot;</span><span class="p">,</span> <span class="n">hasil</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Sebelum urut: [&#39;Zidny&#39;, &#39;Andi&#39;, &#39;Budi&#39;, &#39;Siti&#39;, &#39;Caca&#39;]
+------------------------------
+  Geser Zidny: [&#39;Zidny&#39;, &#39;Zidny&#39;, &#39;Budi&#39;, &#39;Siti&#39;, &#39;Caca&#39;]
+Putaran 1: Andi terselip. Hasil: [&#39;Andi&#39;, &#39;Zidny&#39;, &#39;Budi&#39;, &#39;Siti&#39;, &#39;Caca&#39;]
+  Geser Zidny: [&#39;Andi&#39;, &#39;Zidny&#39;, &#39;Zidny&#39;, &#39;Siti&#39;, &#39;Caca&#39;]
+Putaran 2: Budi terselip. Hasil: [&#39;Andi&#39;, &#39;Budi&#39;, &#39;Zidny&#39;, &#39;Siti&#39;, &#39;Caca&#39;]
+  Geser Zidny: [&#39;Andi&#39;, &#39;Budi&#39;, &#39;Zidny&#39;, &#39;Zidny&#39;, &#39;Caca&#39;]
+Putaran 3: Siti terselip. Hasil: [&#39;Andi&#39;, &#39;Budi&#39;, &#39;Siti&#39;, &#39;Zidny&#39;, &#39;Caca&#39;]
+  Geser Zidny: [&#39;Andi&#39;, &#39;Budi&#39;, &#39;Siti&#39;, &#39;Zidny&#39;, &#39;Zidny&#39;]
+  Geser Siti: [&#39;Andi&#39;, &#39;Budi&#39;, &#39;Siti&#39;, &#39;Siti&#39;, &#39;Zidny&#39;]
+Putaran 4: Caca terselip. Hasil: [&#39;Andi&#39;, &#39;Budi&#39;, &#39;Caca&#39;, &#39;Siti&#39;, &#39;Zidny&#39;]
+------------------------------
+Setelah urut (A-Z): [&#39;Andi&#39;, &#39;Budi&#39;, &#39;Caca&#39;, &#39;Siti&#39;, &#39;Zidny&#39;]
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># insert sort nama desc</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">insertion_sort_nama_desc</span><span class="p">(</span><span class="n">arr</span><span class="p">):</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">arr</span><span class="p">)</span>
+    <span class="n">total_geser</span> <span class="o">=</span> <span class="mi">0</span> <span class="c1"># Dalam Insertion Sort, kita lebih sering menghitung &quot;pergeseran&quot;</span>
+    
+    <span class="c1"># Dimulai dari indeks 1 karena indeks 0 dianggap sudah terurut secara awal</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+        <span class="n">nama_saat_ini</span> <span class="o">=</span> <span class="n">arr</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+        <span class="n">j</span> <span class="o">=</span> <span class="n">i</span> <span class="o">-</span> <span class="mi">1</span>
+        
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Putaran ke-</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2"> (Memproses &#39;</span><span class="si">{</span><span class="n">nama_saat_ini</span><span class="si">}</span><span class="s2">&#39;):&quot;</span><span class="p">)</span>
+        
+        <span class="c1"># LOGIKA DESCENDING:</span>
+        <span class="c1"># Selama nama di sebelah kiri (arr[j]) memiliki abjad LEBIH KECIL (&lt;)</span>
+        <span class="c1"># daripada nama_saat_ini, geser nama tersebut ke kanan.</span>
+        <span class="k">while</span> <span class="n">j</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">arr</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">nama_saat_ini</span><span class="o">.</span><span class="n">lower</span><span class="p">():</span>
+            <span class="n">arr</span><span class="p">[</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">arr</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="c1"># Geser ke kanan</span>
+            <span class="n">j</span> <span class="o">-=</span> <span class="mi">1</span>
+            <span class="n">total_geser</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Geser ke kanan: </span><span class="si">{</span><span class="n">arr</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            
+        <span class="c1"># Selipkan nama_saat_ini di posisi yang tepat</span>
+        <span class="n">arr</span><span class="p">[</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">nama_saat_ini</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Hasil selip: </span><span class="si">{</span><span class="n">arr</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        
+    <span class="k">return</span> <span class="n">arr</span><span class="p">,</span> <span class="n">total_geser</span>
+
+<span class="c1"># --- Contoh Penggunaan ---</span>
+
+<span class="n">daftar_nama</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Andi&quot;</span><span class="p">,</span> <span class="s2">&quot;Budi&quot;</span><span class="p">,</span> <span class="s2">&quot;Caca&quot;</span><span class="p">,</span> <span class="s2">&quot;Zidny&quot;</span><span class="p">,</span> <span class="s2">&quot;Siti&quot;</span><span class="p">]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Data Awal           :&quot;</span><span class="p">,</span> <span class="n">daftar_nama</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;-&quot;</span> <span class="o">*</span> <span class="mi">50</span><span class="p">)</span>
+
+<span class="n">hasil_urut</span><span class="p">,</span> <span class="n">jumlah_geser</span> <span class="o">=</span> <span class="n">insertion_sort_nama_desc</span><span class="p">(</span><span class="n">daftar_nama</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;-&quot;</span> <span class="o">*</span> <span class="mi">50</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Hasil Urut (Z ke A) :&quot;</span><span class="p">,</span> <span class="n">hasil_urut</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Total Pergeseran    :&quot;</span><span class="p">,</span> <span class="n">jumlah_geser</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Data Awal           : [&#39;Andi&#39;, &#39;Budi&#39;, &#39;Caca&#39;, &#39;Zidny&#39;, &#39;Siti&#39;]
+--------------------------------------------------
+Putaran ke-1 (Memproses &#39;Budi&#39;):
+  Geser ke kanan: [&#39;Andi&#39;, &#39;Andi&#39;, &#39;Caca&#39;, &#39;Zidny&#39;, &#39;Siti&#39;]
+  Hasil selip: [&#39;Budi&#39;, &#39;Andi&#39;, &#39;Caca&#39;, &#39;Zidny&#39;, &#39;Siti&#39;]
+Putaran ke-2 (Memproses &#39;Caca&#39;):
+  Geser ke kanan: [&#39;Budi&#39;, &#39;Andi&#39;, &#39;Andi&#39;, &#39;Zidny&#39;, &#39;Siti&#39;]
+  Geser ke kanan: [&#39;Budi&#39;, &#39;Budi&#39;, &#39;Andi&#39;, &#39;Zidny&#39;, &#39;Siti&#39;]
+  Hasil selip: [&#39;Caca&#39;, &#39;Budi&#39;, &#39;Andi&#39;, &#39;Zidny&#39;, &#39;Siti&#39;]
+Putaran ke-3 (Memproses &#39;Zidny&#39;):
+  Geser ke kanan: [&#39;Caca&#39;, &#39;Budi&#39;, &#39;Andi&#39;, &#39;Andi&#39;, &#39;Siti&#39;]
+  Geser ke kanan: [&#39;Caca&#39;, &#39;Budi&#39;, &#39;Budi&#39;, &#39;Andi&#39;, &#39;Siti&#39;]
+  Geser ke kanan: [&#39;Caca&#39;, &#39;Caca&#39;, &#39;Budi&#39;, &#39;Andi&#39;, &#39;Siti&#39;]
+  Hasil selip: [&#39;Zidny&#39;, &#39;Caca&#39;, &#39;Budi&#39;, &#39;Andi&#39;, &#39;Siti&#39;]
+Putaran ke-4 (Memproses &#39;Siti&#39;):
+  Geser ke kanan: [&#39;Zidny&#39;, &#39;Caca&#39;, &#39;Budi&#39;, &#39;Andi&#39;, &#39;Andi&#39;]
+  Geser ke kanan: [&#39;Zidny&#39;, &#39;Caca&#39;, &#39;Budi&#39;, &#39;Budi&#39;, &#39;Andi&#39;]
+  Geser ke kanan: [&#39;Zidny&#39;, &#39;Caca&#39;, &#39;Caca&#39;, &#39;Budi&#39;, &#39;Andi&#39;]
+  Hasil selip: [&#39;Zidny&#39;, &#39;Siti&#39;, &#39;Caca&#39;, &#39;Budi&#39;, &#39;Andi&#39;]
+--------------------------------------------------
+Hasil Urut (Z ke A) : [&#39;Zidny&#39;, &#39;Siti&#39;, &#39;Caca&#39;, &#39;Budi&#39;, &#39;Andi&#39;]
+Total Pergeseran    : 9
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="quick-sort">
+<h1>Quick Sort<a class="headerlink" href="#quick-sort" title="Link to this heading">#</a></h1>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">quick_sort</span><span class="p">(</span><span class="n">arr</span><span class="p">):</span>
+    <span class="c1"># 1. Dasar: Jika data tinggal 1 atau kosong, tidak perlu diurutkan lagi</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">arr</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">arr</span>
+    
+    <span class="c1"># 2. Tentukan Pivot (kita ambil elemen paling tengah)</span>
+    <span class="n">pivot</span> <span class="o">=</span> <span class="n">arr</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">arr</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span><span class="p">]</span>
+    
+    <span class="c1"># 3. Siapkan wadah kosong untuk menampung pembagian data</span>
+    <span class="n">left</span> <span class="o">=</span> <span class="p">[]</span>    <span class="c1"># Untuk angka yang lebih kecil dari pivot</span>
+    <span class="n">middle</span> <span class="o">=</span> <span class="p">[]</span>  <span class="c1"># Untuk angka yang sama dengan pivot</span>
+    <span class="n">right</span> <span class="o">=</span> <span class="p">[]</span>   <span class="c1"># Untuk angka yang lebih besar dari pivot</span>
+    
+    <span class="c1"># 4. Masukkan tiap angka ke wadah yang sesuai</span>
+    <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">arr</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">x</span> <span class="o">&lt;</span> <span class="n">pivot</span><span class="p">:</span>
+            <span class="n">left</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">x</span> <span class="o">==</span> <span class="n">pivot</span><span class="p">:</span>
+            <span class="n">middle</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span> <span class="c1"># Ini berarti x &gt; pivot</span>
+            <span class="n">right</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;kiri : </span><span class="si">{</span><span class="n">left</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;tengah : </span><span class="si">{</span><span class="n">middle</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;kanan : </span><span class="si">{</span><span class="n">right</span><span class="si">}</span><span class="s2"> </span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="c1"># 5. Gabungkan kembali dengan cara memanggil fungsi ini lagi (Rekursi)</span>
+    <span class="k">return</span> <span class="n">quick_sort</span><span class="p">(</span><span class="n">left</span><span class="p">)</span> <span class="o">+</span> <span class="n">middle</span> <span class="o">+</span> <span class="n">quick_sort</span><span class="p">(</span><span class="n">right</span><span class="p">)</span>
+
+<span class="c1"># Contoh Penggunaan:</span>
+<span class="n">data</span> <span class="o">=</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">70</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">&#39;Sebelum di sort&#39;</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Hasil:&quot;</span><span class="p">,</span> <span class="n">quick_sort</span><span class="p">(</span><span class="n">data</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Sebelum di sort [10, 80, 30, 90, 40, 50, 70]
+kiri : [10, 80, 30, 40, 50, 70]
+tengah : [90]
+kanan : [] 
+
+kiri : [10, 30]
+tengah : [40]
+kanan : [80, 50, 70] 
+
+kiri : [10]
+tengah : [30]
+kanan : [] 
+
+kiri : []
+tengah : [50]
+kanan : [80, 70] 
+
+kiri : []
+tengah : [70]
+kanan : [80] 
+
+Hasil: [10, 30, 40, 50, 70, 80, 90]
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Sorting</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#bubble-sort">Bubble Sort</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#konsep-bubble-sort">Konsep bubble sort.</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cara-kerja-utama">Cara Kerja Utama</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analogi-sederhana">Analogi Sederhana</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#karakteristik-bubble-sort">Karakteristik Bubble Sort</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kelebihan-kekurangan">Kelebihan &amp; Kekurangan</a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#selection-sort">Selection Sort</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#apa-yang-dicari-setiap-iterasi">Apa yang dicari setiap iterasi?</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#jika-urutan-menaik-ascending">1. Jika Urutan Menaik (<em>Ascending</em>)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#jika-urutan-menurun-descending">2. Jika Urutan Menurun (<em>Descending</em>)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ilustrasi-cara-mencari">Ilustrasi Cara Mencari</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mengapa-disebut-selection">Mengapa Disebut “Selection”?</a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#perbedaan-dengan-bubble-sort">Perbedaan dengan bubble sort.</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#perbedaan-utama-mekanisme-kerja">Perbedaan Utama: Mekanisme Kerja</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cara-kerja-secara-visual">1. Cara Kerja Secara Visual</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1"><strong>Bubble Sort</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2"><strong>Selection Sort</strong></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#efisiensi-di-dunia-nyata">2. Efisiensi di Dunia Nyata</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ringkasan-analogi">Ringkasan Analogi</a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#insert-sort">Insert Sort</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#analogi-kartu">Analogi kartu.</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#membagi-tangan-menjadi-dua-bagian">1. Membagi Tangan Menjadi Dua Bagian</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mengambil-kartu-baru-key">2. Mengambil Kartu Baru (“Key”)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#membandingkan-dan-mencari-celah">3. Membandingkan dan Mencari Celah</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#menyelipkan-kartu">4. Menyelipkan Kartu</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#contoh-simulasi">Contoh Simulasi:</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mengapa-analogi-ini-cocok">Mengapa Analogi Ini Cocok?</a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#proses-pergeseran-elemen">Proses pergeseran elemen</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tahapan-proses-pergeseran">Tahapan Proses Pergeseran</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ilustrasi-visual-pergeseran">Ilustrasi Visual Pergeseran</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#perbedaan-swap-vs-shift">Perbedaan “Swap” vs “Shift”</a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#perbedaan-dengan-selection-sort">Perbedaan dengan selection sort</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#perbedaan-utama-strategi-vs-eksekusi">Perbedaan Utama: Strategi vs. Eksekusi</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">1. Cara Kerja Secara Visual</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#insertion-sort-analogi-selip"><strong>Insertion Sort (Analogi Selip)</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#selection-sort-analogi-pencarian"><strong>Selection Sort (Analogi Pencarian)</strong></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kapan-harus-menggunakan-yang-mana">2. Kapan Harus Menggunakan yang Mana?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ringkasan-cepat">Ringkasan Cepat</a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#kapan-digunakan">Kapan digunakan?</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-berukuran-kecil">1. Data Berukuran Kecil</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-yang-hampir-urut-nearly-sorted">2. Data yang “Hampir Urut” (<em>Nearly Sorted</em>)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#arus-data-masuk-secara-bertahap-online-sorting">3. Arus Data Masuk Secara Bertahap (<em>Online Sorting</em>)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sebagai-bagian-dari-algoritma-hybrid">4. Sebagai Bagian dari Algoritma “Hybrid”</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#memori-sangat-terbatas">5. Memori Sangat Terbatas</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#membutuhkan-stabilitas-stable-sort">6. Membutuhkan Stabilitas (<em>Stable Sort</em>)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kesimpulan-singkat">Kesimpulan Singkat:</a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#quick-sort">Quick Sort</a></li>
+</ul>
+
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By The Jupyter Book Community
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

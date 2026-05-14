@@ -1,0 +1,840 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Double Queue (Deque) &#8212; My sample book</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'catatanDeque';</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Linear Search" href="catatanSearch.html" />
+    <link rel="prev" title="Queue (Antrian)" href="catatanQueue.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo.png" class="logo__image only-light" alt="My sample book - Home"/>
+    <img src="_static/logo.png" class="logo__image only-dark pst-js-only" alt="My sample book - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="intro.html">
+                    Welcome to your Jupyter Book
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="catatanStack.html">Stack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="infix%2Cprefix%2Cpostfix.html">Aturan Precedence (Prioritas Operator)</a></li>
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="catatanQueue.html">Queue (Antrian)</a></li>
+
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Double Queue (Deque)</a></li>
+
+
+<li class="toctree-l1"><a class="reference internal" href="catatanSearch.html">Linear Search</a></li>
+
+
+<li class="toctree-l1"><a class="reference internal" href="catatanLinkList.html">Link List</a></li>
+<li class="toctree-l1"><a class="reference internal" href="catatanTree.html">Tree</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book/issues/new?title=Issue%20on%20page%20%2FcatatanDeque.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/catatanDeque.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Double Queue (Deque)</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Double Queue (Deque)</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#perbedaan-queue-dan-deque">Perbedaan queue dan deque</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#definisi-dasar">1. Definisi Dasar</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tabel-perbedaan-utama">2. Tabel Perbedaan Utama</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#operasi-utama">3. Operasi Utama</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pada-queue"><strong>Pada Queue:</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pada-deque"><strong>Pada Deque:</strong></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analogi-sederhana">4. Analogi Sederhana</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kapan-menggunakan-deque-daripada-queue">Kapan Menggunakan Deque daripada Queue?</a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#konsep-deque">Konsep deque</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#karakteristik-utama-deque">1. Karakteristik Utama Deque</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#operasi-dasar-pada-deque">2. Operasi Dasar pada Deque</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#jenis-jenis-deque">3. Jenis-Jenis Deque</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analogi-dalam-kehidupan-nyata">4. Analogi dalam Kehidupan Nyata</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#contoh-penggunaan-case-study">5. Contoh Penggunaan (Case Study)</a></li>
+</ul>
+</li>
+</ul>
+
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="double-queue-deque">
+<h1>Double Queue (Deque)<a class="headerlink" href="#double-queue-deque" title="Link to this heading">#</a></h1>
+<p>Deque (Double Ended Queue) adalah bentuk antrian di mana proses penambahan dan penghapusan elemen dapat dilakukan dari kedua ujungnya, baik dari depan (front) maupun dari belakang (rear).</p>
+<p>Gambar Simulasi <br>
+<img alt="image.png" src="attachment:8d84fb4a-258c-4741-a130-c0ba34212008.png" /> <br>
+Code Python <br></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span>
+<span class="k">def</span><span class="w"> </span><span class="nf">deQueue</span><span class="p">():</span>
+    <span class="k">return</span> <span class="p">[]</span>
+        
+<span class="k">def</span><span class="w"> </span><span class="nf">isEmpty</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">return</span> <span class="bp">self</span> <span class="o">==</span> <span class="p">[]</span>
+        
+<span class="k">def</span><span class="w"> </span><span class="nf">addrear</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">item</span><span class="p">):</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
+        
+<span class="k">def</span><span class="w"> </span><span class="nf">removefront</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span> 
+        
+<span class="k">def</span><span class="w"> </span><span class="nf">addfront</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">item</span><span class="p">):</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">item</span><span class="p">)</span>
+        
+<span class="k">def</span><span class="w"> </span><span class="nf">removerear</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+        
+<span class="k">def</span><span class="w"> </span><span class="nf">size</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+
+<span class="c1"># Contoh Penggunaan:</span>
+<span class="n">dq</span> <span class="o">=</span> <span class="n">deQueue</span><span class="p">()</span>
+<span class="n">addfront</span><span class="p">(</span><span class="n">dq</span><span class="p">,</span> <span class="s1">&#39;dog&#39;</span><span class="p">)</span>
+<span class="n">addrear</span><span class="p">(</span><span class="n">dq</span><span class="p">,</span><span class="mi">4</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Remove front:&quot;</span><span class="p">,</span> <span class="n">removefront</span><span class="p">(</span><span class="n">dq</span><span class="p">))</span> <span class="c1"># Output: dog</span>
+
+</pre></div>
+</div>
+<p>Kalian bisa mencoba code tersebut di code cell di bawah ini</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">deQueue</span><span class="p">():</span>
+    <span class="k">return</span> <span class="p">[]</span>
+        
+<span class="k">def</span><span class="w"> </span><span class="nf">isEmpty</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">return</span> <span class="bp">self</span> <span class="o">==</span> <span class="p">[]</span>
+        
+<span class="k">def</span><span class="w"> </span><span class="nf">addrear</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">item</span><span class="p">):</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
+        
+<span class="k">def</span><span class="w"> </span><span class="nf">removefront</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span> 
+        
+<span class="k">def</span><span class="w"> </span><span class="nf">addfront</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">item</span><span class="p">):</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">item</span><span class="p">)</span>
+        
+<span class="k">def</span><span class="w"> </span><span class="nf">removerear</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+        
+<span class="k">def</span><span class="w"> </span><span class="nf">size</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+    <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+
+<span class="c1"># Contoh Penggunaan:</span>
+<span class="n">dq</span> <span class="o">=</span> <span class="n">deQueue</span><span class="p">()</span>
+<span class="n">addfront</span><span class="p">(</span><span class="n">dq</span><span class="p">,</span> <span class="s1">&#39;dog&#39;</span><span class="p">)</span>
+<span class="n">addrear</span><span class="p">(</span><span class="n">dq</span><span class="p">,</span><span class="mi">4</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Remove front:&quot;</span><span class="p">,</span> <span class="n">removefront</span><span class="p">(</span><span class="n">dq</span><span class="p">))</span> <span class="c1"># Output: dog</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Remove front: dog
+</pre></div>
+</div>
+</div>
+</div>
+<p>Program simulasi antrian prioritas:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#simulasi antrian prioritas menggunakan double antrian (deque)</span>
+
+<span class="n">antrian_prioritas</span> <span class="o">=</span> <span class="n">deQueue</span><span class="p">()</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">tambah_pasien</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">prioritas</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">prioritas</span> <span class="o">==</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="n">addfront</span><span class="p">(</span><span class="n">antrian_prioritas</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;berhasil memasukkan </span><span class="si">{</span><span class="n">data</span><span class="si">}</span><span class="s2"> ke antrian pertama&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">addrear</span><span class="p">(</span><span class="n">antrian_prioritas</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;berhasil memasukkan </span><span class="si">{</span><span class="n">data</span><span class="si">}</span><span class="s2"> ke antrian&quot;</span><span class="p">)</span>
+
+<span class="n">tambah_pasien</span><span class="p">(</span><span class="s2">&quot;ok&quot;</span><span class="p">)</span>
+<span class="n">tambah_pasien</span><span class="p">(</span><span class="s2">&quot;oke&quot;</span><span class="p">)</span>
+<span class="n">tambah_pasien</span><span class="p">(</span><span class="s2">&quot;okee&quot;</span><span class="p">)</span>
+<span class="n">tambah_pasien</span><span class="p">(</span><span class="s2">&quot;okeeeeeeee&quot;</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">antrian_prioritas</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>berhasil memasukkan ok ke antrian
+berhasil memasukkan oke ke antrian
+berhasil memasukkan okee ke antrian
+berhasil memasukkan okeeeeeeee ke antrian pertama
+[&#39;okeeeeeeee&#39;, &#39;ok&#39;, &#39;oke&#39;, &#39;okee&#39;]
+</pre></div>
+</div>
+</div>
+</div>
+<p>Program palindrome:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># cek palindrome pakai dequeue</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">palindrome</span><span class="p">(</span><span class="n">data</span><span class="p">):</span>
+    <span class="n">antrian</span> <span class="o">=</span> <span class="n">deQueue</span><span class="p">()</span>
+    <span class="n">balik_kata</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">data</span><span class="p">:</span>
+        <span class="n">addrear</span><span class="p">(</span><span class="n">antrian</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span>
+
+    <span class="k">while</span> <span class="n">size</span><span class="p">(</span><span class="n">antrian</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">akhir</span> <span class="o">=</span> <span class="n">removerear</span><span class="p">(</span><span class="n">antrian</span><span class="p">)</span>
+        <span class="n">balik_kata</span> <span class="o">+=</span> <span class="n">akhir</span>
+
+    <span class="k">if</span> <span class="n">data</span> <span class="o">==</span> <span class="n">balik_kata</span><span class="p">:</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">data</span><span class="si">}</span><span class="s1"> adalah palindrome&#39;</span>
+    <span class="k">else</span> <span class="p">:</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">data</span><span class="si">}</span><span class="s1"> tidak palindrome&#39;</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">palindrome</span><span class="p">(</span><span class="s1">&#39;katak&#39;</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">palindrome</span><span class="p">(</span><span class="s1">&#39;kataku&#39;</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>katak adalah palindrome
+kataku tidak palindrome
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="perbedaan-queue-dan-deque">
+<h1>Perbedaan queue dan deque<a class="headerlink" href="#perbedaan-queue-dan-deque" title="Link to this heading">#</a></h1>
+<p>Dalam dunia struktur data, <strong>Queue</strong> dan <strong>Deque</strong> (singkatan dari <em>Double-Ended Queue</em>) memiliki perbedaan utama pada fleksibilitas akses datanya. Jika Queue sangat kaku dengan aturan antrean satu arah, Deque memberikan kebebasan di kedua ujungnya.</p>
+<p>Berikut adalah perbandingan mendalam antara keduanya:</p>
+<hr class="docutils" />
+<section id="definisi-dasar">
+<h2>1. Definisi Dasar<a class="headerlink" href="#definisi-dasar" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Queue (Antrean Biasa):</strong> Struktur data yang mengikuti prinsip <strong>FIFO (First-In, First-Out)</strong>. Data yang pertama kali masuk adalah yang pertama kali keluar. Bayangkan seperti antrean pembeli di kasir supermarket.</p></li>
+<li><p><strong>Deque (Double-Ended Queue):</strong>
+Struktur data yang memungkinkan penambahan dan penghapusan elemen dilakukan dari <strong>dua ujung</strong> sekaligus (ujung depan/<em>front</em> dan ujung belakang/<em>rear</em>). Deque bisa berperan sebagai Queue (FIFO) sekaligus sebagai Stack (LIFO).</p></li>
+</ul>
+<hr class="docutils" />
+</section>
+<section id="tabel-perbedaan-utama">
+<h2>2. Tabel Perbedaan Utama<a class="headerlink" href="#tabel-perbedaan-utama" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Fitur</p></th>
+<th class="head text-left"><p>Queue</p></th>
+<th class="head text-left"><p>Deque</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><strong>Prinsip</strong></p></td>
+<td class="text-left"><p>FIFO (<em>First-In, First-Out</em>)</p></td>
+<td class="text-left"><p>Bisa FIFO maupun LIFO</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Titik Masuk</strong></p></td>
+<td class="text-left"><p>Hanya dari belakang (<em>Rear/Back</em>)</p></td>
+<td class="text-left"><p>Bisa dari depan (<em>Front</em>) maupun belakang (<em>Rear</em>)</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Titik Keluar</strong></p></td>
+<td class="text-left"><p>Hanya dari depan (<em>Front</em>)</p></td>
+<td class="text-left"><p>Bisa dari depan (<em>Front</em>) maupun belakang (<em>Rear</em>)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><strong>Fleksibilitas</strong></p></td>
+<td class="text-left"><p>Terbatas (Satu arah)</p></td>
+<td class="text-left"><p>Sangat Fleksibel (Dua arah)</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><strong>Implementasi</strong></p></td>
+<td class="text-left"><p>Antrean printer, penjadwalan CPU</p></td>
+<td class="text-left"><p><em>Undo-Redo</em> pada software, <em>Browser history</em></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<hr class="docutils" />
+</section>
+<section id="operasi-utama">
+<h2>3. Operasi Utama<a class="headerlink" href="#operasi-utama" title="Link to this heading">#</a></h2>
+<section id="pada-queue">
+<h3><strong>Pada Queue:</strong><a class="headerlink" href="#pada-queue" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>Enqueue:</strong> Menambahkan data ke ujung belakang.</p></li>
+<li><p><strong>Dequeue:</strong> Mengambil data dari ujung depan.</p></li>
+<li><p><strong>Peek:</strong> Melihat data paling depan tanpa menghapusnya.</p></li>
+</ul>
+</section>
+<section id="pada-deque">
+<h3><strong>Pada Deque:</strong><a class="headerlink" href="#pada-deque" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>InsertFront:</strong> Menambahkan data ke ujung depan.</p></li>
+<li><p><strong>InsertRear:</strong> Menambahkan data ke ujung belakang.</p></li>
+<li><p><strong>DeleteFront:</strong> Mengambil data dari ujung depan.</p></li>
+<li><p><strong>DeleteRear:</strong> Mengambil data dari ujung belakang.</p></li>
+</ul>
+<hr class="docutils" />
+</section>
+</section>
+<section id="analogi-sederhana">
+<h2>4. Analogi Sederhana<a class="headerlink" href="#analogi-sederhana" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Analogi Queue:</strong> Sebuah terowongan satu arah. Mobil masuk dari pintu masuk (belakang) dan harus keluar dari pintu keluar (depan). Tidak ada mobil yang bisa mundur atau keluar lewat pintu masuk.</p></li>
+<li><p><strong>Analogi Deque:</strong> Sebuah gerbong kereta api yang terbuka di kedua ujungnya. Kamu bisa memasukkan barang dari ujung kiri atau kanan, dan bisa mengambil barang dari ujung kiri atau kanan sesukamu.</p></li>
+</ul>
+<hr class="docutils" />
+</section>
+<section id="kapan-menggunakan-deque-daripada-queue">
+<h2>Kapan Menggunakan Deque daripada Queue?<a class="headerlink" href="#kapan-menggunakan-deque-daripada-queue" title="Link to this heading">#</a></h2>
+<p>Gunakan <strong>Deque</strong> jika aplikasimu membutuhkan akses cepat di kedua ujung. Contoh populernya adalah algoritma <strong>A-Steal</strong> dalam penjadwalan tugas (task scheduling) atau saat kamu ingin mengecek apakah sebuah kata adalah <strong>Palindrom</strong> (dibaca sama dari depan maupun belakang), di mana kamu harus mengambil karakter dari kedua ujung secara bersamaan.</p>
+<p>Apakah kamu ingin melihat contoh implementasi kode Python untuk kedua struktur data ini?</p>
+</section>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="konsep-deque">
+<h1>Konsep deque<a class="headerlink" href="#konsep-deque" title="Link to this heading">#</a></h1>
+<p><strong>Deque</strong> (singkatan dari <strong>Double-Ended Queue</strong>) adalah struktur data linier yang merupakan pengembangan dari antrean (<em>queue</em>) biasa. Konsep utamanya adalah fleksibilitas: kamu bisa menambah atau menghapus elemen dari <strong>dua ujung</strong> sekaligus, yaitu ujung depan (<em>front</em>) dan ujung belakang (<em>rear</em>).</p>
+<p>Jika antrean biasa hanya mengenal satu pintu masuk dan satu pintu keluar, Deque ibarat sebuah ruangan dengan dua pintu di kedua ujungnya yang masing-masing bisa digunakan untuk masuk maupun keluar.</p>
+<hr class="docutils" />
+<section id="karakteristik-utama-deque">
+<h2>1. Karakteristik Utama Deque<a class="headerlink" href="#karakteristik-utama-deque" title="Link to this heading">#</a></h2>
+<p>Tidak seperti struktur data lain yang kaku, Deque tidak terikat pada satu prinsip saja (seperti FIFO atau LIFO).</p>
+<ul class="simple">
+<li><p><strong>Dua Arah:</strong> Penambahan dan penghapusan data bisa dilakukan dari depan maupun belakang.</p></li>
+<li><p><strong>Multifungsi:</strong> Deque dapat berperan sebagai <strong>Stack</strong> (jika hanya menggunakan satu ujung) atau sebagai <strong>Queue</strong> (jika masuk dari satu ujung dan keluar dari ujung lainnya).</p></li>
+<li><p><strong>Dinamis:</strong> Ukurannya bisa bertambah atau berkurang sesuai kebutuhan selama memori tersedia.</p></li>
+</ul>
+<hr class="docutils" />
+</section>
+<section id="operasi-dasar-pada-deque">
+<h2>2. Operasi Dasar pada Deque<a class="headerlink" href="#operasi-dasar-pada-deque" title="Link to this heading">#</a></h2>
+<p>Dalam implementasinya, Deque memiliki empat operasi utama:</p>
+<ol class="arabic simple">
+<li><p><strong>Insert Front:</strong> Menambahkan elemen ke bagian paling depan.</p></li>
+<li><p><strong>Insert Rear:</strong> Menambahkan elemen ke bagian paling belakang.</p></li>
+<li><p><strong>Delete Front:</strong> Menghapus atau mengambil elemen dari bagian paling depan.</p></li>
+<li><p><strong>Delete Rear:</strong> Menghapus atau mengambil elemen dari bagian paling belakang.</p></li>
+<li><p><strong>Peek Front/Rear:</strong> Melihat elemen di ujung tanpa menghapusnya.</p></li>
+</ol>
+<hr class="docutils" />
+</section>
+<section id="jenis-jenis-deque">
+<h2>3. Jenis-Jenis Deque<a class="headerlink" href="#jenis-jenis-deque" title="Link to this heading">#</a></h2>
+<p>Berdasarkan pembatasan operasinya, Deque dibagi menjadi dua:</p>
+<ul class="simple">
+<li><p><strong>Input-Restricted Deque:</strong> Penambahan elemen hanya boleh dilakukan di satu ujung (misal belakang saja), tapi penghapusan boleh dilakukan di kedua ujung.</p></li>
+<li><p><strong>Output-Restricted Deque:</strong> Penghapusan elemen hanya boleh dilakukan di satu ujung (misal depan saja), tapi penambahan boleh dilakukan di kedua ujung.</p></li>
+</ul>
+<hr class="docutils" />
+</section>
+<section id="analogi-dalam-kehidupan-nyata">
+<h2>4. Analogi dalam Kehidupan Nyata<a class="headerlink" href="#analogi-dalam-kehidupan-nyata" title="Link to this heading">#</a></h2>
+<p>Bayangkan sebuah <strong>gerbong kereta api</strong> yang pintunya terbuka di kedua ujung:</p>
+<ul class="simple">
+<li><p>Penumpang bisa naik dari pintu depan atau pintu belakang.</p></li>
+<li><p>Penumpang juga bisa turun lewat pintu depan atau pintu belakang.</p></li>
+<li><p>Jika kamu membatasi orang hanya boleh masuk dari belakang dan keluar dari depan, ia menjadi <strong>Queue</strong>.</p></li>
+<li><p>Jika kamu membatasi orang masuk dan keluar hanya dari satu pintu yang sama, ia menjadi <strong>Stack</strong>.</p></li>
+</ul>
+<hr class="docutils" />
+</section>
+<section id="contoh-penggunaan-case-study">
+<h2>5. Contoh Penggunaan (Case Study)<a class="headerlink" href="#contoh-penggunaan-case-study" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><strong>Browser History:</strong> Kamu bisa menambah situs baru ke daftar (belakang), kembali ke halaman sebelumnya (hapus dari belakang), atau jika daftar sudah terlalu penuh, browser menghapus history paling lama (depan).</p></li>
+<li><p><strong>Undo/Redo pada Software:</strong> Menyimpan perubahan dokumen sehingga bisa diambil kembali dari ujung yang sesuai.</p></li>
+<li><p><strong>Penjadwalan Tugas (A-Steal Algorithm):</strong> Digunakan dalam sistem komputasi di mana beberapa prosesor mengambil tugas dari ujung antrean yang berbeda agar tidak terjadi bentrokan.</p></li>
+<li><p><strong>Pengecekan Palindrom:</strong> Mengambil karakter dari depan dan belakang secara bersamaan untuk dibandingkan.</p></li>
+</ul>
+<p>Apakah kamu ingin melihat bagaimana cara menulis kode Deque ini menggunakan Python (menggunakan <code class="docutils literal notranslate"><span class="pre">collections.deque</span></code>)?</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="catatanQueue.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Queue (Antrian)</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="catatanSearch.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Linear Search</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Double Queue (Deque)</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#perbedaan-queue-dan-deque">Perbedaan queue dan deque</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#definisi-dasar">1. Definisi Dasar</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tabel-perbedaan-utama">2. Tabel Perbedaan Utama</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#operasi-utama">3. Operasi Utama</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pada-queue"><strong>Pada Queue:</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pada-deque"><strong>Pada Deque:</strong></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analogi-sederhana">4. Analogi Sederhana</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kapan-menggunakan-deque-daripada-queue">Kapan Menggunakan Deque daripada Queue?</a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#konsep-deque">Konsep deque</a><ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#karakteristik-utama-deque">1. Karakteristik Utama Deque</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#operasi-dasar-pada-deque">2. Operasi Dasar pada Deque</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#jenis-jenis-deque">3. Jenis-Jenis Deque</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analogi-dalam-kehidupan-nyata">4. Analogi dalam Kehidupan Nyata</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#contoh-penggunaan-case-study">5. Contoh Penggunaan (Case Study)</a></li>
+</ul>
+</li>
+</ul>
+
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By The Jupyter Book Community
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
