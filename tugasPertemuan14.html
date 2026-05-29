@@ -1,0 +1,1492 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Tugas Pertemuan 14 &#8212; My sample book</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'tugasPertemuan14';</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo.png" class="logo__image only-light" alt="My sample book - Home"/>
+    <img src="_static/logo.png" class="logo__image only-dark pst-js-only" alt="My sample book - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="intro.html">
+                    Welcome to your Jupyter Book
+                </a>
+            </li>
+        </ul>
+        <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="catatanStack.html">Stack</a></li>
+<li class="toctree-l1"><a class="reference internal" href="infix%2Cprefix%2Cpostfix.html">Aturan Precedence (Prioritas Operator)</a></li>
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="catatanQueue.html">Queue (Antrian)</a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="catatanDeque.html">Double Queue (Deque)</a></li>
+
+
+<li class="toctree-l1"><a class="reference internal" href="catatanSearch.html">Linear Search</a></li>
+
+
+<li class="toctree-l1"><a class="reference internal" href="catatanLinkList.html">Link List</a></li>
+<li class="toctree-l1"><a class="reference internal" href="catatanTree.html">Tree</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book/issues/new?title=Issue%20on%20page%20%2FtugasPertemuan14.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/tugasPertemuan14.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Tugas Pertemuan 14</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="tugas-pertemuan-14">
+<h1>Tugas Pertemuan 14<a class="headerlink" href="#tugas-pertemuan-14" title="Link to this heading">#</a></h1>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+
+<span class="c1"># --- 1. BUBBLE SORT ---</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">bubble_sort</span><span class="p">(</span><span class="n">arr</span><span class="p">):</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">arr</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">n</span><span class="o">-</span><span class="n">i</span><span class="o">-</span><span class="mi">1</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">arr</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">arr</span><span class="p">[</span><span class="n">j</span><span class="o">+</span><span class="mi">1</span><span class="p">]:</span>
+                <span class="n">arr</span><span class="p">[</span><span class="n">j</span><span class="p">],</span> <span class="n">arr</span><span class="p">[</span><span class="n">j</span><span class="o">+</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">arr</span><span class="p">[</span><span class="n">j</span><span class="o">+</span><span class="mi">1</span><span class="p">],</span> <span class="n">arr</span><span class="p">[</span><span class="n">j</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">arr</span>
+
+<span class="c1"># --- 2. SELECTION SORT ---</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">selection_sort</span><span class="p">(</span><span class="n">arr</span><span class="p">):</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">arr</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+        <span class="n">min_idx</span> <span class="o">=</span> <span class="n">i</span>
+        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">arr</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">arr</span><span class="p">[</span><span class="n">min_idx</span><span class="p">]:</span>
+                <span class="n">min_idx</span> <span class="o">=</span> <span class="n">j</span>
+        <span class="n">arr</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">arr</span><span class="p">[</span><span class="n">min_idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">arr</span><span class="p">[</span><span class="n">min_idx</span><span class="p">],</span> <span class="n">arr</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">arr</span>
+
+<span class="c1"># --- 3. INSERTION SORT ---</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">insertion_sort</span><span class="p">(</span><span class="n">arr</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">arr</span><span class="p">)):</span>
+        <span class="n">key</span> <span class="o">=</span> <span class="n">arr</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+        <span class="n">j</span> <span class="o">=</span> <span class="n">i</span><span class="o">-</span><span class="mi">1</span>
+        <span class="k">while</span> <span class="n">j</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">key</span> <span class="o">&lt;</span> <span class="n">arr</span><span class="p">[</span><span class="n">j</span><span class="p">]:</span>
+            <span class="n">arr</span><span class="p">[</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">arr</span><span class="p">[</span><span class="n">j</span><span class="p">]</span>
+            <span class="n">j</span> <span class="o">-=</span> <span class="mi">1</span>
+        <span class="n">arr</span><span class="p">[</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">key</span>
+    <span class="k">return</span> <span class="n">arr</span>
+
+<span class="c1"># --- 4. QUICK SORT ---</span>
+<span class="c1"># Logika: Pilih pivot, pisahkan angka kecil dan besar ke dalam list baru</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">quick_sort</span><span class="p">(</span><span class="n">arr</span><span class="p">):</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">arr</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">arr</span>
+
+    <span class="n">pivot</span> <span class="o">=</span> <span class="n">arr</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">arr</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span><span class="p">]</span>
+    <span class="n">kiri</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">tengah</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">kanan</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">for</span> <span class="n">angka</span> <span class="ow">in</span> <span class="n">arr</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">angka</span> <span class="o">&lt;</span> <span class="n">pivot</span><span class="p">:</span>
+            <span class="n">kiri</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">angka</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">angka</span> <span class="o">==</span> <span class="n">pivot</span><span class="p">:</span>
+            <span class="n">tengah</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">angka</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">kanan</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">angka</span><span class="p">)</span>
+
+    <span class="c1"># Gabungkan secara rekursif</span>
+    <span class="k">return</span> <span class="n">quick_sort</span><span class="p">(</span><span class="n">kiri</span><span class="p">)</span> <span class="o">+</span> <span class="n">tengah</span> <span class="o">+</span> <span class="n">quick_sort</span><span class="p">(</span><span class="n">kanan</span><span class="p">)</span>
+
+<span class="c1"># --- 5. MERGE SORT ---</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">merge_sort</span><span class="p">(</span><span class="n">arr</span><span class="p">):</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">arr</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">arr</span>
+    <span class="n">mid</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">arr</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span>
+    <span class="n">left</span> <span class="o">=</span> <span class="n">merge_sort</span><span class="p">(</span><span class="n">arr</span><span class="p">[:</span><span class="n">mid</span><span class="p">])</span>
+    <span class="n">right</span> <span class="o">=</span> <span class="n">merge_sort</span><span class="p">(</span><span class="n">arr</span><span class="p">[</span><span class="n">mid</span><span class="p">:])</span>
+
+    <span class="k">return</span> <span class="n">merge</span><span class="p">(</span><span class="n">left</span><span class="p">,</span> <span class="n">right</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">merge</span><span class="p">(</span><span class="n">left</span><span class="p">,</span> <span class="n">right</span><span class="p">):</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">i</span> <span class="o">=</span> <span class="n">j</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">while</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">left</span><span class="p">)</span> <span class="ow">and</span> <span class="n">j</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">right</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">left</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">right</span><span class="p">[</span><span class="n">j</span><span class="p">]:</span>
+            <span class="n">result</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">left</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+            <span class="n">i</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">result</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">right</span><span class="p">[</span><span class="n">j</span><span class="p">])</span>
+            <span class="n">j</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="n">result</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">left</span><span class="p">[</span><span class="n">i</span><span class="p">:])</span>
+    <span class="n">result</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">right</span><span class="p">[</span><span class="n">j</span><span class="p">:])</span>
+    <span class="k">return</span> <span class="n">result</span>
+
+<span class="c1"># --- FUNGSI ANALISA ---</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">analisa_sorting</span><span class="p">(</span><span class="n">jumlah_data</span><span class="p">):</span>
+    <span class="c1"># Buat data acak</span>
+    <span class="n">data_asli</span> <span class="o">=</span> <span class="p">[</span><span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">500</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">jumlah_data</span><span class="p">)]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Data: </span><span class="se">\n</span><span class="si">{</span><span class="n">data_asli</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="n">algoritma</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">&quot;Bubble Sort&quot;</span><span class="p">:</span> <span class="n">bubble_sort</span><span class="p">,</span>
+        <span class="s2">&quot;Selection Sort&quot;</span><span class="p">:</span> <span class="n">selection_sort</span><span class="p">,</span>
+        <span class="s2">&quot;Insertion Sort&quot;</span><span class="p">:</span> <span class="n">insertion_sort</span><span class="p">,</span>
+        <span class="s2">&quot;Quick Sort&quot;</span><span class="p">:</span> <span class="n">quick_sort</span><span class="p">,</span>
+        <span class="s2">&quot;Merge Sort&quot;</span><span class="p">:</span> <span class="n">merge_sort</span>
+    <span class="p">}</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">--- Analisa untuk </span><span class="si">{</span><span class="n">jumlah_data</span><span class="si">}</span><span class="s2"> Data ---&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="s1">&#39;Algoritma&#39;</span><span class="si">:</span><span class="s2">&lt;20</span><span class="si">}</span><span class="s2"> | </span><span class="si">{</span><span class="s1">&#39;Waktu (detik)&#39;</span><span class="si">:</span><span class="s2">&lt;15</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;-&quot;</span> <span class="o">*</span> <span class="mi">40</span><span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">nama</span><span class="p">,</span> <span class="n">func</span> <span class="ow">in</span> <span class="n">algoritma</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">data_copy</span> <span class="o">=</span> <span class="n">data_asli</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="n">start_time</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+        <span class="n">func</span><span class="p">(</span><span class="n">data_copy</span><span class="p">)</span>
+        <span class="n">end_time</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+        <span class="n">durasi</span> <span class="o">=</span> <span class="n">end_time</span> <span class="o">-</span> <span class="n">start_time</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">nama</span><span class="si">:</span><span class="s2">&lt;20</span><span class="si">}</span><span class="s2"> | </span><span class="si">{</span><span class="n">durasi</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2"> s&quot;</span><span class="p">)</span>
+
+<span class="c1"># Eksekusi Analisa</span>
+<span class="n">analisa_sorting</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span>
+<span class="n">analisa_sorting</span><span class="p">(</span><span class="mi">500</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Data: 
+[300, 337, 14, 367, 14, 92, 283, 355, 70, 449, 235, 374, 347, 315, 284, 90, 18, 171, 127, 437, 147, 475, 126, 458, 232, 284, 40, 287, 500, 131, 199, 417, 122, 117, 101, 104, 151, 425, 27, 47, 439, 120, 156, 447, 273, 281, 336, 383, 428, 60, 254, 204, 204, 498, 352, 386, 121, 47, 391, 498, 280, 71, 123, 55, 418, 479, 425, 51, 100, 404, 438, 474, 3, 327, 64, 243, 166, 372, 412, 164, 300, 231, 15, 374, 241, 246, 393, 376, 438, 348, 370, 407, 414, 12, 336, 355, 393, 314, 402, 421]
+
+--- Analisa untuk 100 Data ---
+Algoritma            | Waktu (detik)  
+----------------------------------------
+Bubble Sort          | 0.001560 s
+Selection Sort       | 0.000586 s
+Insertion Sort       | 0.000467 s
+Quick Sort           | 0.000142 s
+Merge Sort           | 0.000529 s
+
+Data: 
+[335, 20, 385, 206, 66, 463, 383, 276, 421, 485, 415, 447, 19, 485, 273, 222, 68, 192, 407, 334, 87, 462, 381, 344, 306, 40, 231, 326, 60, 125, 113, 379, 219, 84, 410, 164, 364, 118, 165, 123, 394, 285, 432, 389, 196, 294, 472, 324, 94, 123, 341, 33, 328, 269, 151, 431, 144, 438, 296, 49, 365, 459, 393, 413, 190, 28, 346, 265, 390, 15, 488, 28, 152, 205, 232, 469, 108, 114, 381, 201, 18, 107, 38, 99, 433, 186, 249, 267, 385, 167, 279, 56, 109, 139, 78, 404, 5, 385, 66, 261, 113, 50, 241, 240, 222, 55, 281, 184, 20, 467, 47, 440, 181, 477, 2, 170, 56, 409, 389, 166, 129, 111, 169, 23, 213, 381, 373, 290, 492, 461, 136, 348, 381, 226, 49, 65, 110, 239, 57, 185, 43, 231, 47, 284, 308, 230, 25, 489, 480, 451, 491, 252, 453, 392, 26, 436, 301, 126, 224, 19, 105, 46, 388, 16, 322, 270, 439, 335, 54, 321, 78, 327, 189, 347, 401, 442, 415, 129, 8, 117, 395, 492, 446, 110, 175, 253, 457, 451, 246, 178, 381, 419, 233, 164, 344, 179, 427, 231, 300, 200, 372, 280, 193, 24, 417, 369, 267, 365, 328, 10, 230, 428, 147, 121, 444, 235, 495, 444, 277, 254, 234, 329, 28, 376, 101, 474, 435, 298, 315, 94, 205, 154, 195, 431, 260, 352, 418, 331, 427, 123, 56, 393, 500, 302, 194, 242, 48, 434, 44, 95, 275, 289, 39, 340, 407, 414, 366, 189, 17, 33, 421, 374, 218, 219, 236, 391, 365, 2, 4, 407, 121, 491, 257, 255, 281, 141, 274, 108, 230, 283, 341, 154, 277, 455, 204, 307, 466, 103, 191, 335, 2, 196, 389, 231, 248, 475, 188, 391, 213, 234, 49, 30, 382, 202, 96, 444, 24, 438, 281, 445, 43, 12, 26, 31, 203, 167, 242, 304, 234, 472, 498, 107, 488, 108, 394, 63, 2, 32, 241, 48, 113, 183, 17, 451, 109, 324, 357, 418, 455, 35, 250, 440, 376, 155, 15, 186, 219, 246, 422, 250, 261, 27, 491, 367, 462, 410, 91, 17, 64, 478, 219, 374, 147, 149, 412, 139, 264, 331, 348, 176, 413, 348, 97, 431, 280, 373, 329, 137, 462, 345, 427, 287, 198, 147, 381, 486, 245, 61, 431, 163, 72, 218, 203, 72, 279, 62, 477, 299, 473, 414, 34, 374, 158, 471, 308, 120, 226, 192, 336, 221, 132, 413, 439, 29, 488, 422, 294, 116, 57, 184, 289, 494, 83, 16, 160, 91, 161, 360, 75, 382, 75, 106, 183, 45, 304, 295, 202, 476, 291, 490, 36, 270, 460, 474, 20, 421, 193, 160, 141, 216, 118, 23, 500, 152, 253, 73, 442, 141, 59, 351, 472, 68, 132, 320, 314, 7, 262, 448, 43, 359, 114, 73, 413, 184, 33, 375, 372, 399, 39, 18, 257, 215, 251, 225, 30, 112, 161, 390, 244, 330, 113, 106, 484, 171, 354, 53, 117, 472, 269, 283]
+
+--- Analisa untuk 500 Data ---
+Algoritma            | Waktu (detik)  
+----------------------------------------
+Bubble Sort          | 0.017198 s
+Selection Sort       | 0.006549 s
+Insertion Sort       | 0.005297 s
+Quick Sort           | 0.000439 s
+Merge Sort           | 0.000964 s
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># chaining methode dengan REMAINDER FUNCTION</span>
+
+<span class="c1"># 1. Inisialisasi Hash Table</span>
+<span class="n">data_input</span> <span class="o">=</span> <span class="p">[</span><span class="mi">11</span><span class="p">,</span> <span class="mi">45</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">69</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">87</span><span class="p">,</span> <span class="mi">30</span><span class="p">]</span>
+<span class="n">hash_size</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">data_input</span><span class="p">)</span>
+<span class="n">hash_table</span> <span class="o">=</span> <span class="p">[]</span>
+
+<span class="c1"># 2. Lakukan perulangan sebanyak &#39;hash_size&#39;</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">hash_size</span><span class="p">):</span>
+    <span class="c1"># 3. Masukkan kotak kosong [] ke dalam wadah utama</span>
+    <span class="n">hash_table</span><span class="o">.</span><span class="n">append</span><span class="p">([])</span>
+
+<span class="c1"># 2. Fungsi Hash: Remainder Function</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">remainder_hash</span><span class="p">(</span><span class="n">key</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">key</span> <span class="o">%</span> <span class="n">hash_size</span>
+
+<span class="c1"># 3. Fungsi INSERT</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">insert</span><span class="p">(</span><span class="n">data</span><span class="p">):</span>
+    <span class="n">indeks</span> <span class="o">=</span> <span class="n">remainder_hash</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">data</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">hash_table</span><span class="p">[</span><span class="n">indeks</span><span class="p">]:</span>
+        <span class="n">hash_table</span><span class="p">[</span><span class="n">indeks</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Insert </span><span class="si">{</span><span class="n">data</span><span class="si">:</span><span class="s2">2d</span><span class="si">}</span><span class="s2"> -&gt; Masuk ke indeks </span><span class="si">{</span><span class="n">indeks</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Insert </span><span class="si">{</span><span class="n">data</span><span class="si">:</span><span class="s2">2d</span><span class="si">}</span><span class="s2"> -&gt; Gagal (sudah ada)&quot;</span><span class="p">)</span>
+
+<span class="c1"># 4. Fungsi CARI</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">cari</span><span class="p">(</span><span class="n">target</span><span class="p">):</span>
+    <span class="n">indeks</span> <span class="o">=</span> <span class="n">remainder_hash</span><span class="p">(</span><span class="n">target</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">target</span> <span class="ow">in</span> <span class="n">hash_table</span><span class="p">[</span><span class="n">indeks</span><span class="p">]:</span>
+        <span class="n">posisi</span> <span class="o">=</span> <span class="n">hash_table</span><span class="p">[</span><span class="n">indeks</span><span class="p">]</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">target</span><span class="p">)</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">target</span><span class="si">}</span><span class="s2"> ditemukan di indeks </span><span class="si">{</span><span class="n">indeks</span><span class="si">}</span><span class="s2">, posisi </span><span class="si">{</span><span class="n">posisi</span><span class="si">}</span><span class="s2">&quot;</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">target</span><span class="si">}</span><span class="s2"> tidak ditemukan&quot;</span>
+
+<span class="c1"># 5. Fungsi DELETE</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">delete</span><span class="p">(</span><span class="n">target</span><span class="p">):</span>
+    <span class="n">indeks</span> <span class="o">=</span> <span class="n">remainder_hash</span><span class="p">(</span><span class="n">target</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">target</span> <span class="ow">in</span> <span class="n">hash_table</span><span class="p">[</span><span class="n">indeks</span><span class="p">]:</span>
+        <span class="n">hash_table</span><span class="p">[</span><span class="n">indeks</span><span class="p">]</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">target</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">target</span><span class="si">}</span><span class="s2"> berhasil dihapus dari indeks </span><span class="si">{</span><span class="n">indeks</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="kc">True</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">target</span><span class="si">}</span><span class="s2"> tidak ditemukan&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="kc">False</span>
+
+<span class="c1"># 6. Fungsi UPDATE</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="n">lama</span><span class="p">,</span> <span class="n">baru</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Update </span><span class="si">{</span><span class="n">lama</span><span class="si">}</span><span class="s2"> -&gt; </span><span class="si">{</span><span class="n">baru</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">delete</span><span class="p">(</span><span class="n">lama</span><span class="p">):</span>
+        <span class="n">insert</span><span class="p">(</span><span class="n">baru</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Update gagal&quot;</span><span class="p">)</span>
+
+<span class="c1"># 7. Tampilkan tabel</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">tampilkan</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">=== HASH TABLE ===&quot;</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">hash_size</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">hash_table</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;==================</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Hash Table : </span><span class="si">{</span><span class="n">hash_table</span><span class="si">}</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=== INSERT ===&quot;</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">data_input</span><span class="p">:</span>
+    <span class="n">insert</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span class="n">insert</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span>
+<span class="n">tampilkan</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=== CARI ===&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">cari</span><span class="p">(</span><span class="mi">12</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">cari</span><span class="p">(</span><span class="mi">99</span><span class="p">))</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">=== DELETE ===&quot;</span><span class="p">)</span>
+<span class="n">delete</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span>
+<span class="n">tampilkan</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=== UPDATE ===&quot;</span><span class="p">)</span>
+<span class="n">update</span><span class="p">(</span><span class="mi">69</span><span class="p">,</span> <span class="mi">99</span><span class="p">)</span>
+<span class="n">tampilkan</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>=== INSERT ===
+Insert 11 -&gt; Masuk ke indeks 0
+Insert 45 -&gt; Masuk ke indeks 1
+Insert 12 -&gt; Masuk ke indeks 1
+Insert 69 -&gt; Masuk ke indeks 3
+Insert 20 -&gt; Masuk ke indeks 9
+Insert 12 -&gt; Gagal (sudah ada)
+Insert  2 -&gt; Masuk ke indeks 2
+Insert  3 -&gt; Masuk ke indeks 3
+Insert  9 -&gt; Masuk ke indeks 9
+Insert 87 -&gt; Masuk ke indeks 10
+Insert 30 -&gt; Masuk ke indeks 8
+Insert 100 -&gt; Masuk ke indeks 1
+
+=== HASH TABLE ===
+0: [11]
+1: [45, 12, 100]
+2: [2]
+3: [69, 3]
+4: []
+5: []
+6: []
+7: []
+8: [30]
+9: [20, 9]
+10: [87]
+==================
+
+Hash Table : [[11], [45, 12, 100], [2], [69, 3], [], [], [], [], [30], [20, 9], [87]]
+
+=== CARI ===
+12 ditemukan di indeks 1, posisi 1
+99 tidak ditemukan
+
+=== DELETE ===
+12 berhasil dihapus dari indeks 1
+
+=== HASH TABLE ===
+0: [11]
+1: [45, 100]
+2: [2]
+3: [69, 3]
+4: []
+5: []
+6: []
+7: []
+8: [30]
+9: [20, 9]
+10: [87]
+==================
+
+Hash Table : [[11], [45, 100], [2], [69, 3], [], [], [], [], [30], [20, 9], [87]]
+
+=== UPDATE ===
+
+Update 69 -&gt; 99
+69 berhasil dihapus dari indeks 3
+Insert 99 -&gt; Masuk ke indeks 0
+
+=== HASH TABLE ===
+0: [11, 99]
+1: [45, 100]
+2: [2]
+3: [3]
+4: []
+5: []
+6: []
+7: []
+8: [30]
+9: [20, 9]
+10: [87]
+==================
+
+Hash Table : [[11, 99], [45, 100], [2], [3], [], [], [], [], [30], [20, 9], [87]]
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># linear probing + REMAINDER FUNCTION</span>
+
+<span class="c1"># 1. Inisialisasi</span>
+<span class="n">data_input</span> <span class="o">=</span> <span class="p">[</span><span class="mi">11</span><span class="p">,</span> <span class="mi">45</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">69</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">87</span><span class="p">,</span> <span class="mi">30</span><span class="p">]</span>
+<span class="n">hash_size</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">data_input</span><span class="p">)</span>
+<span class="n">hash_table</span> <span class="o">=</span> <span class="p">[</span><span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">hash_size</span>
+
+<span class="n">DELETED</span> <span class="o">=</span> <span class="s2">&quot;DELETED&quot;</span>
+
+<span class="c1"># 2. Fungsi Hash: Remainder Function</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">remainder_hash</span><span class="p">(</span><span class="n">key</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">key</span> <span class="o">%</span> <span class="n">hash_size</span>
+
+<span class="c1"># 3. INSERT</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">insert</span><span class="p">(</span><span class="n">data</span><span class="p">):</span>
+    <span class="n">slot_tersedia</span> <span class="o">=</span> <span class="nb">any</span><span class="p">(</span><span class="n">slot</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">slot</span> <span class="o">==</span> <span class="n">DELETED</span> <span class="k">for</span> <span class="n">slot</span> <span class="ow">in</span> <span class="n">hash_table</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">slot_tersedia</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Insert </span><span class="si">{</span><span class="n">data</span><span class="si">:</span><span class="s2">2d</span><span class="si">}</span><span class="s2"> -&gt; GAGAL! Tabel penuh.&quot;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="kc">False</span>
+
+    <span class="n">indeks_awal</span> <span class="o">=</span> <span class="n">remainder_hash</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+    <span class="n">indeks</span> <span class="o">=</span> <span class="n">indeks_awal</span>
+
+    <span class="k">while</span> <span class="n">hash_table</span><span class="p">[</span><span class="n">indeks</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">hash_table</span><span class="p">[</span><span class="n">indeks</span><span class="p">]</span> <span class="o">!=</span> <span class="n">DELETED</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">hash_table</span><span class="p">[</span><span class="n">indeks</span><span class="p">]</span> <span class="o">==</span> <span class="n">data</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Insert </span><span class="si">{</span><span class="n">data</span><span class="si">:</span><span class="s2">2d</span><span class="si">}</span><span class="s2"> -&gt; Gagal (sudah ada di indeks </span><span class="si">{</span><span class="n">indeks</span><span class="si">}</span><span class="s2">)&quot;</span><span class="p">)</span>
+            <span class="k">return</span> <span class="kc">False</span>
+
+        <span class="n">indeks</span> <span class="o">=</span> <span class="p">(</span><span class="n">indeks</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="n">hash_size</span>
+
+    <span class="n">hash_table</span><span class="p">[</span><span class="n">indeks</span><span class="p">]</span> <span class="o">=</span> <span class="n">data</span>
+
+    <span class="k">if</span> <span class="n">indeks</span> <span class="o">==</span> <span class="n">indeks_awal</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Insert </span><span class="si">{</span><span class="n">data</span><span class="si">:</span><span class="s2">2d</span><span class="si">}</span><span class="s2"> -&gt; Masuk indeks </span><span class="si">{</span><span class="n">indeks</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Insert </span><span class="si">{</span><span class="n">data</span><span class="si">:</span><span class="s2">2d</span><span class="si">}</span><span class="s2"> -&gt; Kolisi! dari </span><span class="si">{</span><span class="n">indeks_awal</span><span class="si">}</span><span class="s2"> ke </span><span class="si">{</span><span class="n">indeks</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="kc">True</span>
+
+<span class="c1"># 4. CARI</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">cari</span><span class="p">(</span><span class="n">target</span><span class="p">):</span>
+    <span class="n">indeks_awal</span> <span class="o">=</span> <span class="n">remainder_hash</span><span class="p">(</span><span class="n">target</span><span class="p">)</span>
+    <span class="n">indeks</span> <span class="o">=</span> <span class="n">indeks_awal</span>
+
+    <span class="k">while</span> <span class="n">hash_table</span><span class="p">[</span><span class="n">indeks</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">hash_table</span><span class="p">[</span><span class="n">indeks</span><span class="p">]</span> <span class="o">==</span> <span class="n">target</span><span class="p">:</span>
+            <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">target</span><span class="si">}</span><span class="s2"> ditemukan di indeks </span><span class="si">{</span><span class="n">indeks</span><span class="si">}</span><span class="s2">&quot;</span>
+
+        <span class="n">indeks</span> <span class="o">=</span> <span class="p">(</span><span class="n">indeks</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="n">hash_size</span>
+        <span class="k">if</span> <span class="n">indeks</span> <span class="o">==</span> <span class="n">indeks_awal</span><span class="p">:</span>
+            <span class="k">break</span>
+
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">target</span><span class="si">}</span><span class="s2"> tidak ditemukan&quot;</span>
+
+<span class="c1"># 5. DELETE</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">delete</span><span class="p">(</span><span class="n">target</span><span class="p">):</span>
+    <span class="n">indeks_awal</span> <span class="o">=</span> <span class="n">remainder_hash</span><span class="p">(</span><span class="n">target</span><span class="p">)</span>
+    <span class="n">indeks</span> <span class="o">=</span> <span class="n">indeks_awal</span>
+
+    <span class="k">while</span> <span class="n">hash_table</span><span class="p">[</span><span class="n">indeks</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">hash_table</span><span class="p">[</span><span class="n">indeks</span><span class="p">]</span> <span class="o">==</span> <span class="n">target</span><span class="p">:</span>
+            <span class="n">hash_table</span><span class="p">[</span><span class="n">indeks</span><span class="p">]</span> <span class="o">=</span> <span class="n">DELETED</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">target</span><span class="si">}</span><span class="s2"> dihapus dari indeks </span><span class="si">{</span><span class="n">indeks</span><span class="si">}</span><span class="s2"> (DELETED)&quot;</span><span class="p">)</span>
+            <span class="k">return</span> <span class="kc">True</span>
+
+        <span class="n">indeks</span> <span class="o">=</span> <span class="p">(</span><span class="n">indeks</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="n">hash_size</span>
+        <span class="k">if</span> <span class="n">indeks</span> <span class="o">==</span> <span class="n">indeks_awal</span><span class="p">:</span>
+            <span class="k">break</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">target</span><span class="si">}</span><span class="s2"> tidak ditemukan&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="kc">False</span>
+
+<span class="c1"># 6. UPDATE</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="n">lama</span><span class="p">,</span> <span class="n">baru</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Update </span><span class="si">{</span><span class="n">lama</span><span class="si">}</span><span class="s2"> -&gt; </span><span class="si">{</span><span class="n">baru</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">delete</span><span class="p">(</span><span class="n">lama</span><span class="p">):</span>
+        <span class="n">insert</span><span class="p">(</span><span class="n">baru</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Update gagal&quot;</span><span class="p">)</span>
+
+<span class="c1"># 7. TAMPILKAN</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">tampilkan</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">=== HASH TABLE ===&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">hash_table</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;==================</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Hash Table : </span><span class="si">{</span><span class="n">hash_table</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=== INSERT ===&quot;</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">data_input</span><span class="p">:</span>
+    <span class="n">insert</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+
+<span class="n">tampilkan</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=== INSERT SAAT PENUH ===&quot;</span><span class="p">)</span>
+<span class="n">insert</span><span class="p">(</span><span class="mi">99</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">=== CARI ===&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">cari</span><span class="p">(</span><span class="mi">12</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">cari</span><span class="p">(</span><span class="mi">99</span><span class="p">))</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">=== DELETE ===&quot;</span><span class="p">)</span>
+<span class="n">delete</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span>
+<span class="n">tampilkan</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=== CARI SETELAH DELETE ===&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">cari</span><span class="p">(</span><span class="mi">9</span><span class="p">))</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">=== UPDATE ===&quot;</span><span class="p">)</span>
+<span class="n">update</span><span class="p">(</span><span class="mi">69</span><span class="p">,</span> <span class="mi">55</span><span class="p">)</span>
+<span class="n">tampilkan</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>=== INSERT ===
+Insert 11 -&gt; Masuk indeks 0
+Insert 45 -&gt; Masuk indeks 1
+Insert 12 -&gt; Kolisi! dari 1 ke 2
+Insert 69 -&gt; Masuk indeks 3
+Insert 20 -&gt; Masuk indeks 9
+Insert 12 -&gt; Gagal (sudah ada di indeks 2)
+Insert  2 -&gt; Kolisi! dari 2 ke 4
+Insert  3 -&gt; Kolisi! dari 3 ke 5
+Insert  9 -&gt; Kolisi! dari 9 ke 10
+Insert 87 -&gt; Kolisi! dari 10 ke 6
+Insert 30 -&gt; Masuk indeks 8
+
+=== HASH TABLE ===
+[11, 45, 12, 69, 2, 3, 87, None, 30, 20, 9]
+==================
+
+Hash Table : [11, 45, 12, 69, 2, 3, 87, None, 30, 20, 9]
+=== INSERT SAAT PENUH ===
+Insert 99 -&gt; Kolisi! dari 0 ke 7
+
+=== CARI ===
+12 ditemukan di indeks 2
+99 ditemukan di indeks 7
+
+=== DELETE ===
+12 dihapus dari indeks 2 (DELETED)
+
+=== HASH TABLE ===
+[11, 45, &#39;DELETED&#39;, 69, 2, 3, 87, 99, 30, 20, 9]
+==================
+
+Hash Table : [11, 45, &#39;DELETED&#39;, 69, 2, 3, 87, 99, 30, 20, 9]
+=== CARI SETELAH DELETE ===
+9 ditemukan di indeks 10
+
+=== UPDATE ===
+
+Update 69 -&gt; 55
+69 dihapus dari indeks 3 (DELETED)
+Insert 55 -&gt; Kolisi! dari 0 ke 2
+
+=== HASH TABLE ===
+[11, 45, 55, &#39;DELETED&#39;, 2, 3, 87, 99, 30, 20, 9]
+==================
+
+Hash Table : [11, 45, 55, &#39;DELETED&#39;, 2, 3, 87, 99, 30, 20, 9]
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1">#quadratik probbing(REMAINDER FUNCTION)</span>
+<span class="n">data</span> <span class="o">=</span> <span class="p">[</span><span class="mi">11</span><span class="p">,</span> <span class="mi">45</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">69</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">87</span><span class="p">,</span> <span class="mi">30</span><span class="p">]</span>
+<span class="n">table</span> <span class="o">=</span> <span class="p">[</span><span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">hash</span><span class="p">(</span><span class="n">x</span><span class="p">):</span> <span class="c1">#REMAINDER FUNCTION</span>
+    <span class="k">return</span> <span class="n">x</span> <span class="o">%</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+
+<span class="c1"># INSERT</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">insert</span><span class="p">(</span><span class="n">key</span><span class="p">):</span>
+    <span class="n">index</span> <span class="o">=</span> <span class="nb">hash</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+
+    <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">while</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">table</span><span class="p">):</span>
+        <span class="n">new_index</span> <span class="o">=</span> <span class="p">(</span><span class="n">index</span> <span class="o">+</span> <span class="n">i</span><span class="o">*</span><span class="n">i</span><span class="p">)</span> <span class="o">%</span> <span class="nb">len</span><span class="p">(</span><span class="n">table</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">table</span><span class="p">[</span><span class="n">new_index</span><span class="p">]</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">table</span><span class="p">[</span><span class="n">new_index</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;DELETED&quot;</span><span class="p">:</span>
+            <span class="n">table</span><span class="p">[</span><span class="n">new_index</span><span class="p">]</span> <span class="o">=</span> <span class="n">key</span>
+            <span class="k">return</span>
+
+        <span class="n">i</span> <span class="o">+=</span> <span class="mi">1</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Table penuh!&quot;</span><span class="p">)</span>
+
+<span class="c1"># SEARCH</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">search</span><span class="p">(</span><span class="n">key</span><span class="p">):</span>
+    <span class="n">index</span> <span class="o">=</span> <span class="nb">hash</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+
+    <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">while</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">table</span><span class="p">):</span>
+        <span class="n">new_index</span> <span class="o">=</span> <span class="p">(</span><span class="n">index</span> <span class="o">+</span> <span class="n">i</span><span class="o">*</span><span class="n">i</span><span class="p">)</span> <span class="o">%</span> <span class="nb">len</span><span class="p">(</span><span class="n">table</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">table</span><span class="p">[</span><span class="n">new_index</span><span class="p">]</span> <span class="o">==</span> <span class="n">key</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">new_index</span>
+
+        <span class="k">if</span> <span class="n">table</span><span class="p">[</span><span class="n">new_index</span><span class="p">]</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+
+        <span class="n">i</span> <span class="o">+=</span> <span class="mi">1</span>
+
+    <span class="k">return</span> <span class="kc">None</span>
+
+<span class="c1"># DELETE</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">delete</span><span class="p">(</span><span class="n">key</span><span class="p">):</span>
+    <span class="n">idx</span> <span class="o">=</span> <span class="n">search</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">idx</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">table</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;DELETED&quot;</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2"> dihapus&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2"> tidak ditemukan&quot;</span><span class="p">)</span>
+
+<span class="c1"># UPDATE</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="n">old_key</span><span class="p">,</span> <span class="n">new_key</span><span class="p">):</span>
+    <span class="n">idx</span> <span class="o">=</span> <span class="n">search</span><span class="p">(</span><span class="n">old_key</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">idx</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">table</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">=</span> <span class="s2">&quot;DELETED&quot;</span>
+        <span class="n">insert</span><span class="p">(</span><span class="n">new_key</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">old_key</span><span class="si">}</span><span class="s2"> diupdate jadi </span><span class="si">{</span><span class="n">new_key</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">old_key</span><span class="si">}</span><span class="s2"> tidak ditemukan&quot;</span><span class="p">)</span>
+
+<span class="c1"># DISPLAY</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">display</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">=== HASH TABLE ===&quot;</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">table</span><span class="p">)):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="s2">&quot;:&quot;</span><span class="p">,</span> <span class="n">table</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Hash Table : </span><span class="si">{</span><span class="n">table</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="c1"># INSERT semua data</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">=== INSERT ===&quot;</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">data</span><span class="p">:</span>
+    <span class="n">insert</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+
+<span class="n">display</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=&quot;</span><span class="o">*</span><span class="mi">30</span><span class="p">)</span>
+
+<span class="c1"># SEARCH</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">=== SEARCH ===&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Cari 20: &quot;</span><span class="p">,</span><span class="n">search</span><span class="p">(</span><span class="mi">20</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=&quot;</span><span class="o">*</span><span class="mi">30</span><span class="p">)</span>
+
+<span class="c1"># DELETE</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">=== DELETE ===&quot;</span><span class="p">)</span>
+<span class="n">delete</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span>
+<span class="n">display</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=&quot;</span><span class="o">*</span><span class="mi">30</span><span class="p">)</span>
+
+<span class="c1"># UPDATE</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">=== UPDATE ===&quot;</span><span class="p">)</span>
+<span class="n">update</span><span class="p">(</span><span class="mi">69</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+<span class="n">display</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=&quot;</span><span class="o">*</span><span class="mi">30</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>=== INSERT ===
+Table penuh!
+
+=== HASH TABLE ===
+0 : 11
+1 : 45
+2 : 12
+3 : 69
+4 : 3
+5 : 12
+6 : 2
+7 : None
+8 : 87
+9 : 20
+10 : 9
+Hash Table : [11, 45, 12, 69, 3, 12, 2, None, 87, 20, 9]
+==============================
+
+=== SEARCH ===
+Cari 20:  9
+==============================
+
+=== DELETE ===
+12 dihapus
+
+=== HASH TABLE ===
+0 : 11
+1 : 45
+2 : DELETED
+3 : 69
+4 : 3
+5 : 12
+6 : 2
+7 : None
+8 : 87
+9 : 20
+10 : 9
+Hash Table : [11, 45, &#39;DELETED&#39;, 69, 3, 12, 2, None, 87, 20, 9]
+==============================
+
+=== UPDATE ===
+69 diupdate jadi 100
+
+=== HASH TABLE ===
+0 : 11
+1 : 45
+2 : 100
+3 : DELETED
+4 : 3
+5 : 12
+6 : 2
+7 : None
+8 : 87
+9 : 20
+10 : 9
+Hash Table : [11, 45, 100, &#39;DELETED&#39;, 3, 12, 2, None, 87, 20, 9]
+==============================
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># chaining methode (MID SQUARE METHOD)</span>
+
+<span class="c1"># 1. Inisialisasi Tabel Hash kosong</span>
+<span class="n">data_input</span> <span class="o">=</span> <span class="p">[</span><span class="mi">11</span><span class="p">,</span> <span class="mi">45</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">69</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">87</span><span class="p">,</span> <span class="mi">30</span><span class="p">]</span>
+<span class="n">hash_size</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">data_input</span><span class="p">)</span>
+<span class="n">hash_table</span> <span class="o">=</span> <span class="p">[]</span>
+
+<span class="c1"># 2. Lakukan perulangan sebanyak &#39;hash_size&#39;</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">hash_size</span><span class="p">):</span>
+    <span class="c1"># 3. Masukkan kotak kosong [] ke dalam wadah utama</span>
+    <span class="n">hash_table</span><span class="o">.</span><span class="n">append</span><span class="p">([])</span>
+
+<span class="c1"># 2. Fungsi Hash: Mid-Square Method</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">mid_square_hash</span><span class="p">(</span><span class="n">key</span><span class="p">):</span>
+    <span class="n">kuadrat</span> <span class="o">=</span> <span class="n">key</span> <span class="o">**</span> <span class="mi">2</span>
+    <span class="n">str_kuadrat</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">kuadrat</span><span class="p">)</span>
+    <span class="n">panjang</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">str_kuadrat</span><span class="p">)</span>
+
+    <span class="c1"># Mengambil digit tengah</span>
+    <span class="k">if</span> <span class="n">panjang</span> <span class="o">&lt;=</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="n">tengah</span> <span class="o">=</span> <span class="n">kuadrat</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="c1"># Ambil 1 atau 2 digit di tengah</span>
+        <span class="n">mulai</span> <span class="o">=</span> <span class="p">(</span><span class="n">panjang</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span>
+        <span class="n">selesai</span> <span class="o">=</span> <span class="n">mulai</span> <span class="o">+</span> <span class="p">(</span><span class="mi">2</span> <span class="k">if</span> <span class="n">panjang</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="n">tengah</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">str_kuadrat</span><span class="p">[</span><span class="n">mulai</span><span class="p">:</span><span class="n">selesai</span><span class="p">])</span>
+
+    <span class="k">return</span> <span class="n">tengah</span> <span class="o">%</span> <span class="n">hash_size</span>
+
+<span class="c1"># 3. Fungsi INSERT (Tambah Data)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">insert</span><span class="p">(</span><span class="n">data</span><span class="p">):</span>
+    <span class="n">indeks</span> <span class="o">=</span> <span class="n">mid_square_hash</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+
+    <span class="c1"># Cek menghindari duplikasi agar data tidak double di dalam list yang sama</span>
+    <span class="k">if</span> <span class="n">data</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">hash_table</span><span class="p">[</span><span class="n">indeks</span><span class="p">]:</span>
+        <span class="n">hash_table</span><span class="p">[</span><span class="n">indeks</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Insert </span><span class="si">{</span><span class="n">data</span><span class="si">:</span><span class="s2">2d</span><span class="si">}</span><span class="s2"> -&gt; Berhasil disimpan di Indeks </span><span class="si">{</span><span class="n">indeks</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Insert </span><span class="si">{</span><span class="n">data</span><span class="si">:</span><span class="s2">2d</span><span class="si">}</span><span class="s2"> -&gt; Gagal (Data sudah ada di Indeks </span><span class="si">{</span><span class="n">indeks</span><span class="si">}</span><span class="s2">)&quot;</span><span class="p">)</span>
+
+<span class="c1"># 4. Fungsi CARI (Search)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">cari</span><span class="p">(</span><span class="n">target</span><span class="p">):</span>
+    <span class="n">indeks</span> <span class="o">=</span> <span class="n">mid_square_hash</span><span class="p">(</span><span class="n">target</span><span class="p">)</span>
+
+    <span class="c1"># Cari di dalam list pada indeks hasil hash</span>
+    <span class="k">if</span> <span class="n">target</span> <span class="ow">in</span> <span class="n">hash_table</span><span class="p">[</span><span class="n">indeks</span><span class="p">]:</span>
+        <span class="n">posisi</span> <span class="o">=</span> <span class="n">hash_table</span><span class="p">[</span><span class="n">indeks</span><span class="p">]</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">target</span><span class="p">)</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;Data </span><span class="si">{</span><span class="n">target</span><span class="si">}</span><span class="s2"> KETEMU di Indeks </span><span class="si">{</span><span class="n">indeks</span><span class="si">}</span><span class="s2">, posisi antrean ke-</span><span class="si">{</span><span class="n">posisi</span><span class="si">}</span><span class="s2">&quot;</span>
+
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;Data </span><span class="si">{</span><span class="n">target</span><span class="si">}</span><span class="s2"> TIDAK KETEMU&quot;</span>
+
+<span class="c1"># 5. Fungsi DELETE (Hapus Data)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">delete</span><span class="p">(</span><span class="n">target</span><span class="p">):</span>
+    <span class="n">indeks</span> <span class="o">=</span> <span class="n">mid_square_hash</span><span class="p">(</span><span class="n">target</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">target</span> <span class="ow">in</span> <span class="n">hash_table</span><span class="p">[</span><span class="n">indeks</span><span class="p">]:</span>
+        <span class="n">hash_table</span><span class="p">[</span><span class="n">indeks</span><span class="p">]</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">target</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Delete </span><span class="si">{</span><span class="n">target</span><span class="si">}</span><span class="s2"> -&gt; Berhasil dihapus dari Indeks </span><span class="si">{</span><span class="n">indeks</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="kc">True</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Delete </span><span class="si">{</span><span class="n">target</span><span class="si">}</span><span class="s2"> -&gt; Gagal (Data tidak ditemukan)&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="kc">False</span>
+
+<span class="c1"># 6. Fungsi UPDATE (Ubah Data)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="n">data_lama</span><span class="p">,</span> <span class="n">data_baru</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">--- Update </span><span class="si">{</span><span class="n">data_lama</span><span class="si">}</span><span class="s2"> menjadi </span><span class="si">{</span><span class="n">data_baru</span><span class="si">}</span><span class="s2"> ---&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">delete</span><span class="p">(</span><span class="n">data_lama</span><span class="p">):</span>
+        <span class="n">insert</span><span class="p">(</span><span class="n">data_baru</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Update Selesai!&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Update Gagal!&quot;</span><span class="p">)</span>
+
+<span class="c1"># 7. Fungsi untuk Menampilkan Tabel Hash dalam Berbagai Format</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">tampilkan_tabel</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">=== KONDISI HASH TABLE (Format Detail) ===&quot;</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">hash_size</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Indeks </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">hash_table</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="c1"># --- BAGIAN PRINT LIST DI DALAM LIST ---</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">=== REPRESENTASI LIST DI DALAM LIST (NESTED LIST) ===&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">hash_table</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=====================================================</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=== PROSES INSERT ===&quot;</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">data_input</span><span class="p">:</span>
+    <span class="n">insert</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+
+<span class="c1"># Menampilkan kondisi tabel setelah semua data di-insert</span>
+<span class="n">tampilkan_tabel</span><span class="p">()</span>
+
+<span class="c1"># Uji Cari Data</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=== PROSES CARI ===&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">cari</span><span class="p">(</span><span class="mi">12</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">cari</span><span class="p">(</span><span class="mi">99</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">()</span>
+
+<span class="c1"># Uji Delete Data</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=== PROSES DELETE ===&quot;</span><span class="p">)</span>
+<span class="n">delete</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span>
+<span class="n">tampilkan_tabel</span><span class="p">()</span>
+
+<span class="c1"># Uji Update Data (Mengubah 69 menjadi 99)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=== PROSES UPDATE ===&quot;</span><span class="p">)</span>
+<span class="n">update</span><span class="p">(</span><span class="mi">69</span><span class="p">,</span> <span class="mi">99</span><span class="p">)</span>
+<span class="n">tampilkan_tabel</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>=== PROSES INSERT ===
+Insert 11 -&gt; Berhasil disimpan di Indeks 2
+Insert 45 -&gt; Berhasil disimpan di Indeks 2
+Insert 12 -&gt; Berhasil disimpan di Indeks 4
+Insert 69 -&gt; Berhasil disimpan di Indeks 10
+Insert 20 -&gt; Berhasil disimpan di Indeks 0
+Insert 12 -&gt; Gagal (Data sudah ada di Indeks 4)
+Insert  2 -&gt; Berhasil disimpan di Indeks 4
+Insert  3 -&gt; Berhasil disimpan di Indeks 9
+Insert  9 -&gt; Berhasil disimpan di Indeks 4
+Insert 87 -&gt; Berhasil disimpan di Indeks 1
+Insert 30 -&gt; Berhasil disimpan di Indeks 0
+
+=== KONDISI HASH TABLE (Format Detail) ===
+Indeks 0: [20, 30]
+Indeks 1: [87]
+Indeks 2: [11, 45]
+Indeks 3: []
+Indeks 4: [12, 2, 9]
+Indeks 5: []
+Indeks 6: []
+Indeks 7: []
+Indeks 8: []
+Indeks 9: [3]
+Indeks 10: [69]
+
+=== REPRESENTASI LIST DI DALAM LIST (NESTED LIST) ===
+[[20, 30], [87], [11, 45], [], [12, 2, 9], [], [], [], [], [3], [69]]
+=====================================================
+
+=== PROSES CARI ===
+Data 12 KETEMU di Indeks 4, posisi antrean ke-0
+Data 99 TIDAK KETEMU
+
+=== PROSES DELETE ===
+Delete 12 -&gt; Berhasil dihapus dari Indeks 4
+
+=== KONDISI HASH TABLE (Format Detail) ===
+Indeks 0: [20, 30]
+Indeks 1: [87]
+Indeks 2: [11, 45]
+Indeks 3: []
+Indeks 4: [2, 9]
+Indeks 5: []
+Indeks 6: []
+Indeks 7: []
+Indeks 8: []
+Indeks 9: [3]
+Indeks 10: [69]
+
+=== REPRESENTASI LIST DI DALAM LIST (NESTED LIST) ===
+[[20, 30], [87], [11, 45], [], [2, 9], [], [], [], [], [3], [69]]
+=====================================================
+
+=== PROSES UPDATE ===
+
+--- Update 69 menjadi 99 ---
+Delete 69 -&gt; Berhasil dihapus dari Indeks 10
+Insert 99 -&gt; Berhasil disimpan di Indeks 3
+Update Selesai!
+
+=== KONDISI HASH TABLE (Format Detail) ===
+Indeks 0: [20, 30]
+Indeks 1: [87]
+Indeks 2: [11, 45]
+Indeks 3: [99]
+Indeks 4: [2, 9]
+Indeks 5: []
+Indeks 6: []
+Indeks 7: []
+Indeks 8: []
+Indeks 9: [3]
+Indeks 10: []
+
+=== REPRESENTASI LIST DI DALAM LIST (NESTED LIST) ===
+[[20, 30], [87], [11, 45], [99], [2, 9], [], [], [], [], [3], []]
+=====================================================
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># linear probbing (MID SQUARE METHOD)</span>
+<span class="c1"># 1. Inisialisasi Tabel Hash</span>
+
+<span class="c1"># Isi data awal</span>
+<span class="n">data_input</span> <span class="o">=</span> <span class="p">[</span><span class="mi">11</span><span class="p">,</span> <span class="mi">45</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">69</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">87</span><span class="p">,</span> <span class="mi">30</span><span class="p">]</span>
+<span class="n">hash_size</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">data_input</span><span class="p">)</span>
+<span class="n">hash_table</span> <span class="o">=</span> <span class="p">[</span><span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">hash_size</span>
+
+<span class="c1"># Penanda khusus untuk elemen yang dihapus</span>
+<span class="n">DELETED</span> <span class="o">=</span> <span class="s2">&quot;DELETED&quot;</span>
+
+<span class="c1"># 2. Fungsi Hash: Mid-Square Method</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">mid_square_hash</span><span class="p">(</span><span class="n">key</span><span class="p">):</span>
+    <span class="n">kuadrat</span> <span class="o">=</span> <span class="n">key</span> <span class="o">**</span> <span class="mi">2</span>
+    <span class="n">str_kuadrat</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">kuadrat</span><span class="p">)</span>
+    <span class="n">panjang</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">str_kuadrat</span><span class="p">)</span>
+
+    <span class="c1"># Mengambil digit tengah</span>
+    <span class="k">if</span> <span class="n">panjang</span> <span class="o">&lt;=</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="n">tengah</span> <span class="o">=</span> <span class="n">kuadrat</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">mulai</span> <span class="o">=</span> <span class="p">(</span><span class="n">panjang</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span>
+        <span class="n">selesai</span> <span class="o">=</span> <span class="n">mulai</span> <span class="o">+</span> <span class="p">(</span><span class="mi">2</span> <span class="k">if</span> <span class="n">panjang</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="n">tengah</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">str_kuadrat</span><span class="p">[</span><span class="n">mulai</span><span class="p">:</span><span class="n">selesai</span><span class="p">])</span>
+
+    <span class="k">return</span> <span class="n">tengah</span> <span class="o">%</span> <span class="n">hash_size</span>
+
+<span class="c1"># 3. Fungsi INSERT (Dengan Linear Probing &amp; Cek Penuh)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">insert</span><span class="p">(</span><span class="n">data</span><span class="p">):</span>
+    <span class="c1"># Cek apakah tabel sudah penuh terlebih dahulu</span>
+    <span class="c1"># Tabel penuh jika tidak ada slot None atau DELETED tersisa</span>
+    <span class="n">slot_tersedia</span> <span class="o">=</span> <span class="nb">any</span><span class="p">(</span><span class="n">slot</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">slot</span> <span class="o">==</span> <span class="n">DELETED</span> <span class="k">for</span> <span class="n">slot</span> <span class="ow">in</span> <span class="n">hash_table</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">slot_tersedia</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Insert </span><span class="si">{</span><span class="n">data</span><span class="si">:</span><span class="s2">2d</span><span class="si">}</span><span class="s2"> -&gt; GAGAL! Tabel Hash sudah penuh.&quot;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="kc">False</span>
+
+    <span class="n">indeks_awal</span> <span class="o">=</span> <span class="n">mid_square_hash</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+    <span class="n">indeks</span> <span class="o">=</span> <span class="n">indeks_awal</span>
+
+    <span class="c1"># Lakukan linear probing untuk mencari slot kosong (None atau DELETED)</span>
+    <span class="k">while</span> <span class="n">hash_table</span><span class="p">[</span><span class="n">indeks</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">hash_table</span><span class="p">[</span><span class="n">indeks</span><span class="p">]</span> <span class="o">!=</span> <span class="n">DELETED</span><span class="p">:</span>
+        <span class="c1"># Jika data ternyata sudah ada, batalkan insert untuk menghindari duplikasi</span>
+        <span class="k">if</span> <span class="n">hash_table</span><span class="p">[</span><span class="n">indeks</span><span class="p">]</span> <span class="o">==</span> <span class="n">data</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Insert </span><span class="si">{</span><span class="n">data</span><span class="si">:</span><span class="s2">2d</span><span class="si">}</span><span class="s2"> -&gt; Gagal (Data sudah ada di Indeks </span><span class="si">{</span><span class="n">indeks</span><span class="si">}</span><span class="s2">)&quot;</span><span class="p">)</span>
+            <span class="k">return</span> <span class="kc">False</span>
+
+        <span class="c1"># Geser ke indeks berikutnya (memutar ke 0 jika mentok di akhir)</span>
+        <span class="n">indeks</span> <span class="o">=</span> <span class="p">(</span><span class="n">indeks</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="n">hash_size</span>
+
+    <span class="n">hash_table</span><span class="p">[</span><span class="n">indeks</span><span class="p">]</span> <span class="o">=</span> <span class="n">data</span>
+    <span class="k">if</span> <span class="n">indeks</span> <span class="o">==</span> <span class="n">indeks_awal</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Insert </span><span class="si">{</span><span class="n">data</span><span class="si">:</span><span class="s2">2d</span><span class="si">}</span><span class="s2"> -&gt; Berhasil disimpan di Indeks </span><span class="si">{</span><span class="n">indeks</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Insert </span><span class="si">{</span><span class="n">data</span><span class="si">:</span><span class="s2">2d</span><span class="si">}</span><span class="s2"> -&gt; Kolisi! Digeser dari </span><span class="si">{</span><span class="n">indeks_awal</span><span class="si">}</span><span class="s2"> ke Indeks </span><span class="si">{</span><span class="n">indeks</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="kc">True</span>
+
+<span class="c1"># 4. Fungsi CARI (Search)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">cari</span><span class="p">(</span><span class="n">target</span><span class="p">):</span>
+    <span class="n">indeks_awal</span> <span class="o">=</span> <span class="n">mid_square_hash</span><span class="p">(</span><span class="n">target</span><span class="p">)</span>
+    <span class="n">indeks</span> <span class="o">=</span> <span class="n">indeks_awal</span>
+
+    <span class="c1"># Cari terus sampai ketemu None (berarti data memang tidak ada)</span>
+    <span class="k">while</span> <span class="n">hash_table</span><span class="p">[</span><span class="n">indeks</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">hash_table</span><span class="p">[</span><span class="n">indeks</span><span class="p">]</span> <span class="o">==</span> <span class="n">target</span><span class="p">:</span>
+            <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;Data </span><span class="si">{</span><span class="n">target</span><span class="si">}</span><span class="s2"> KETEMU di Indeks </span><span class="si">{</span><span class="n">indeks</span><span class="si">}</span><span class="s2">&quot;</span>
+
+        <span class="n">indeks</span> <span class="o">=</span> <span class="p">(</span><span class="n">indeks</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="n">hash_size</span>
+
+        <span class="c1"># Jika sudah memutar kembali ke indeks awal, pencarian selesai</span>
+        <span class="k">if</span> <span class="n">indeks</span> <span class="o">==</span> <span class="n">indeks_awal</span><span class="p">:</span>
+            <span class="k">break</span>
+
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">&quot;Data </span><span class="si">{</span><span class="n">target</span><span class="si">}</span><span class="s2"> TIDAK KETEMU&quot;</span>
+
+<span class="c1"># 5. Fungsi DELETE (Hapus dengan penanda DELETED)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">delete</span><span class="p">(</span><span class="n">target</span><span class="p">):</span>
+    <span class="n">indeks_awal</span> <span class="o">=</span> <span class="n">mid_square_hash</span><span class="p">(</span><span class="n">target</span><span class="p">)</span>
+    <span class="n">indeks</span> <span class="o">=</span> <span class="n">indeks_awal</span>
+
+    <span class="k">while</span> <span class="n">hash_table</span><span class="p">[</span><span class="n">indeks</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">hash_table</span><span class="p">[</span><span class="n">indeks</span><span class="p">]</span> <span class="o">==</span> <span class="n">target</span><span class="p">:</span>
+            <span class="n">hash_table</span><span class="p">[</span><span class="n">indeks</span><span class="p">]</span> <span class="o">=</span> <span class="n">DELETED</span>  <span class="c1"># Tandai sebagai DELETED</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Delete </span><span class="si">{</span><span class="n">target</span><span class="si">}</span><span class="s2"> -&gt; Berhasil dihapus dari Indeks </span><span class="si">{</span><span class="n">indeks</span><span class="si">}</span><span class="s2"> (Ditandai DELETED)&quot;</span><span class="p">)</span>
+            <span class="k">return</span> <span class="kc">True</span>
+
+        <span class="n">indeks</span> <span class="o">=</span> <span class="p">(</span><span class="n">indeks</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="n">hash_size</span>
+        <span class="k">if</span> <span class="n">indeks</span> <span class="o">==</span> <span class="n">indeks_awal</span><span class="p">:</span>
+            <span class="k">break</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Delete </span><span class="si">{</span><span class="n">target</span><span class="si">}</span><span class="s2"> -&gt; Gagal (Data tidak ditemukan)&quot;</span><span class="p">)</span>
+    <span class="k">return</span> <span class="kc">False</span>
+
+<span class="c1"># 6. Fungsi UPDATE (Ubah Data)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="n">data_lama</span><span class="p">,</span> <span class="n">data_baru</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">--- Update </span><span class="si">{</span><span class="n">data_lama</span><span class="si">}</span><span class="s2"> menjadi </span><span class="si">{</span><span class="n">data_baru</span><span class="si">}</span><span class="s2"> ---&quot;</span><span class="p">)</span>
+    <span class="c1"># Sama seperti sebelumnya, hapus dulu data lama baru masukkan data baru</span>
+    <span class="k">if</span> <span class="n">delete</span><span class="p">(</span><span class="n">data_lama</span><span class="p">):</span>
+        <span class="n">insert</span><span class="p">(</span><span class="n">data_baru</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Update Selesai!&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Update Gagal!&quot;</span><span class="p">)</span>
+
+<span class="c1"># 7. Fungsi Menampilkan Tabel Hash</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">tampilkan_tabel</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">=== KONDISI HASH TABLE (Linear Probing) ===&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">hash_table</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;===========================================</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
+
+
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=== PROSES INSERT ===&quot;</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">data_input</span><span class="p">:</span>
+    <span class="n">insert</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+
+<span class="n">tampilkan_tabel</span><span class="p">()</span>
+
+<span class="c1"># Uji Coba jika memasukkan data lagi saat tabel sudah penuh</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=== MENCOBA INSERT DI TABEL PENUH ===&quot;</span><span class="p">)</span>
+<span class="n">insert</span><span class="p">(</span><span class="mi">99</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">()</span>
+
+<span class="c1"># Uji Cari Data</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=== PROSES CARI ===&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">cari</span><span class="p">(</span><span class="mi">12</span><span class="p">))</span>  <span class="c1"># Harusnya ketemu di posisi pergeserannya</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">cari</span><span class="p">(</span><span class="mi">99</span><span class="p">))</span>  <span class="c1"># Harusnya tidak ketemu</span>
+<span class="nb">print</span><span class="p">()</span>
+
+<span class="c1"># Uji Delete Data</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=== PROSES DELETE ===&quot;</span><span class="p">)</span>
+<span class="n">delete</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span>
+<span class="n">tampilkan_tabel</span><span class="p">()</span>
+
+<span class="c1"># Uji Cari Data yang terpengaruh setelah Delete</span>
+<span class="c1"># (Angka yang tergeser setelah 12 harus tetap bisa dicari karena slot 12 ditandai &#39;DELETED&#39;)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=== PROSES CARI SETELAH DELETE ===&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">cari</span><span class="p">(</span><span class="mi">9</span><span class="p">))</span>  <span class="c1"># Contoh pencarian data lain yang satu jalur hash</span>
+<span class="nb">print</span><span class="p">()</span>
+
+<span class="c1"># Uji Update Data (Mengubah 69 menjadi 55)</span>
+<span class="n">update</span><span class="p">(</span><span class="mi">69</span><span class="p">,</span> <span class="mi">55</span><span class="p">)</span>
+<span class="n">tampilkan_tabel</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>=== PROSES INSERT ===
+Insert 11 -&gt; Berhasil disimpan di Indeks 2
+Insert 45 -&gt; Kolisi! Digeser dari 2 ke Indeks 3
+Insert 12 -&gt; Berhasil disimpan di Indeks 4
+Insert 69 -&gt; Berhasil disimpan di Indeks 10
+Insert 20 -&gt; Berhasil disimpan di Indeks 0
+Insert 12 -&gt; Gagal (Data sudah ada di Indeks 4)
+Insert  2 -&gt; Kolisi! Digeser dari 4 ke Indeks 5
+Insert  3 -&gt; Berhasil disimpan di Indeks 9
+Insert  9 -&gt; Kolisi! Digeser dari 4 ke Indeks 6
+Insert 87 -&gt; Berhasil disimpan di Indeks 1
+Insert 30 -&gt; Kolisi! Digeser dari 0 ke Indeks 7
+
+=== KONDISI HASH TABLE (Linear Probing) ===
+[20, 87, 11, 45, 12, 2, 9, 30, None, 3, 69]
+===========================================
+
+=== MENCOBA INSERT DI TABEL PENUH ===
+Insert 99 -&gt; Kolisi! Digeser dari 3 ke Indeks 8
+
+=== PROSES CARI ===
+Data 12 KETEMU di Indeks 4
+Data 99 KETEMU di Indeks 8
+
+=== PROSES DELETE ===
+Delete 12 -&gt; Berhasil dihapus dari Indeks 4 (Ditandai DELETED)
+
+=== KONDISI HASH TABLE (Linear Probing) ===
+[20, 87, 11, 45, &#39;DELETED&#39;, 2, 9, 30, 99, 3, 69]
+===========================================
+
+=== PROSES CARI SETELAH DELETE ===
+Data 9 KETEMU di Indeks 6
+
+
+--- Update 69 menjadi 55 ---
+Delete 69 -&gt; Berhasil dihapus dari Indeks 10 (Ditandai DELETED)
+Insert 55 -&gt; Kolisi! Digeser dari 2 ke Indeks 4
+Update Selesai!
+
+=== KONDISI HASH TABLE (Linear Probing) ===
+[20, 87, 11, 45, 55, 2, 9, 30, 99, 3, &#39;DELETED&#39;]
+===========================================
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By The Jupyter Book Community
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
